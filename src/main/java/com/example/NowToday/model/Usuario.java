@@ -31,6 +31,7 @@ public class Usuario {
 
     private LocalDate fechaRegistro = LocalDate.now();
 
-    @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL)
+    // PERSIST y MERGE guardan/actualizan en cascada. Se omite REMOVE para no destruir el historial de citas si se elimina este registro.
+    @OneToMany(mappedBy = "usuario", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private List<Reserva> reservaciones;
 }

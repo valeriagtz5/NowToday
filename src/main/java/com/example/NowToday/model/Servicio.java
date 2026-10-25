@@ -35,6 +35,7 @@ public class Servicio {
     @OneToMany(mappedBy = "servicio", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<BloqueoHorario> bloqueos;
 
-    @OneToMany(mappedBy = "servicio", cascade = CascadeType.ALL)
+    // Se omite REMOVE para no perder el historial de reservas si el servicio es eliminado del sistema.
+    @OneToMany(mappedBy = "servicio", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private List<Reserva> reservas;
 }
