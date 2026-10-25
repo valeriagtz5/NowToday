@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content)" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- El título se reemplaza dinámicamente por el de cada vista -->
+    <title th:replace="${title}">NowToday</title>
+    <!-- Ruta de Spring Boot para enlazar tu archivo styles.css -->
+    <link rel="stylesheet" th:href="@{/styles/styles.css}">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        <a th:href="@{/}">Now<span>Today</span></a>
+    </div>
+
+    <nav>
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-button">
+            <span></span><span></span><span></span>
+        </label>
+
+        <ul>
+            <li><a th:href="@{/}">Inicio</a></li>
+            <li><a th:href="@{/servicios}">Catálogo</a></li>
+
+            <!-- Bloque para usuarios NO logueados (Visitantes) -->
+            <th:block th:if="${session.usuario_id == null}">
+                <li><a th:href="@{/login}">Iniciar sesión</a></li>
+                <li><a th:href="@{/registro}">Registrarse</a></li>
+            </th:block>
+
+            <!-- Bloque para usuarios logueados -->
+            <th:block th:if="${session.usuario_id != null}">
+                <li><a th:href="@{/reservaciones}">Mis Reservaciones</a></li>
+
+                <!-- Si el usuario es Administrador, agregamos el link al panel -->
+                <li th:if="${session.usuario != null and session.usuario.rol.name() == 'ADMINISTRADOR'}">
+                    <a th:href="@{/admin/dashboard}">Panel Admin</a>
+                </li>
+
+                <li><a th:href="@{/logout}">Cerrar sesión</a></li>
+            </th:block>
+        </ul>
+    </nav>
+</header>
+
+<!-- Aquí se inyecta el contenido específico (<main>) de cada página -->
+<main th:replace="${content}">
+</main>
+
+<footer>
+    <div class="logo-pie">
+        <a th:href="@{/}">Now<span>Today</span></a>
+    </div>
+
+    <div class="redes">
+        <h4>Redes Sociales</h4>
+        <ul>
+            <li><a href="#">Red Social 1</a></li>
+            <li><a href="#">Red Social 2</a></li>
+            <li><a href="#">Red Social 3</a></li>
+            <li><a href="#">Red Social 4</a></li>
+        </ul>
+    </div>
+</footer>
+
+</body>

@@ -1,0 +1,61 @@
+package com.example.NowToday.service;
+
+import com.example.NowToday.model.Usuario;
+import com.example.NowToday.repository.UsuarioRepository;
+import jakarta.servlet.http.HttpSession;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+
+/**
+ * Implementación de la lógica de negocio para la gestión y autenticación de usuarios.
+ */
+
+@Service
+public class UsuarioService implements IUsuarioService {
+
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private HttpSession session;
+
+    @Override
+    public Usuario registrarUsuario(Usuario usuario) {
+        usuario.setPassword(
+                passwordEncoder.encode(usuario.getPassword())
+        );
+
+        return usuarioRepository.save(usuario);
+    }
+
+    @Override
+    public Usuario autenticarUsuario(String correo, String password) {
+        Optional<Usuario> usuarioOpt = usuarioRepository.findByCorreo(correo);
+
+        if (usuarioOpt.isPresent()) {
+            Usuario usuario = usuarioOpt.get();
+            if (passwordEncoder.matches(password, usuario.getPassword())) {
+                return usuario;
+            }
+        }
+        return null; // Credenciales inválidas
+    }
+
+    @Override
+    public Usuario obtenerUsuarioLogueado() {
+        Long usuarioId = (Long) session.getAttribute("usuario_id");
+        if (usuarioId != null) {
+            Optional<Usuario> usuarioOpt = usuarioRepository.findById(usuarioId);
+            if (usuarioOpt.isPresent()) {
+                return usuarioOpt.get();
+            }
+        }
+        return null;
+    }
+}
