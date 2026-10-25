@@ -4,6 +4,11 @@ import jakarta.persistence.*;
 import lombok.Data;
 import java.util.List;
 
+/**
+ * Representa los servicios ofertados en el catálogo del spa (ej. masajes, faciales),
+ * definiendo sus costos, duración, disponibilidad semanal, bloqueos y citas asociadas.
+ */
+
 @Data
 @Entity
 @Table(name = "servicios")
@@ -29,12 +34,17 @@ public class Servicio {
     @Column(nullable = false)
     private Integer duracionMinutos;
 
+    // Relación uno a muchos: Un servicio define múltiples bloques de horario de atención semanal.
+    // Usamos CascadeType.ALL y orphanRemoval para eliminar los horarios si el servicio se elimina o destruye.
     @OneToMany(mappedBy = "servicio", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<HorarioAtencion> horariosAtencion;
 
+    // Relación uno a muchos: Un servicio puede registrar múltiples bloqueos de fecha u hora (mantenimiento/vacaciones).
+    // Usamos CascadeType.ALL y orphanRemoval para eliminar los bloqueos si el servicio se elimina.
     @OneToMany(mappedBy = "servicio", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<BloqueoHorario> bloqueos;
 
+    // Relación uno a muchos: Un servicio puede estar agendado en múltiples reservaciones.
     // Se omite REMOVE para no perder el historial de reservas si el servicio es eliminado del sistema.
     @OneToMany(mappedBy = "servicio", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private List<Reserva> reservas;

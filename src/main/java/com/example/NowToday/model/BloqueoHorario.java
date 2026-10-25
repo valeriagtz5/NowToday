@@ -4,6 +4,11 @@ import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
 
+/**
+ * Representa los periodos de tiempo inhabilitados en la agenda de un servicio
+ * (ej. por mantenimiento o vacaciones) para evitar que los clientes reserven.
+ */
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -23,6 +28,7 @@ public class BloqueoHorario {
 
     private String motivo;
 
+    // Relación muchos a uno: muchos bloqueos pueden pertenecer a un solo servicio.
     @ManyToOne
     @JoinColumn(name = "servicio_id", nullable = false)
     private Servicio servicio;
