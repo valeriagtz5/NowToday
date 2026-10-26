@@ -29,7 +29,7 @@ public class UsuarioService implements IUsuarioService {
     @Override
     public Usuario registrarUsuario(Usuario usuario) {
         usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
-        usuario.setRol(Rol.CLIENTE);
+        usuario.setRol(Rol.ADMINISTRADOR);
         return usuarioRepository.save(usuario);
     }
 

@@ -39,8 +39,8 @@
 
                         <th:block th:if="${session.usuario_id != null and session.usuario_rol.name() == 'ADMINISTRADOR'}">
                             <li><a th:href="@{/}">Agenda</a></li>
-                            <li><a th:href="@{/}"></a>Agregar Servicio</li>
-                            <li><a th:href="@{/}"></a>Métricas</li>
+                            <li><a th:href="@{/registrar-servicio}">Agregar Servicio</a></li>
+                            <li><a th:href="@{/}">Métricas</a></li>
                         </th:block>
 
                         <th:block th:if="${session.usuario_id != null}">

@@ -32,7 +32,10 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(authInterceptor)
-                .addPathPatterns("/admin/**") // Protege todas las vistas del panel de administración
+                .addPathPatterns( // Protege todas las vistas del panel de administración
+                        "/admin/**",
+                        "/registrar-servicio"
+                )
                 .excludePathPatterns(
                         "/",
                         "/login",
