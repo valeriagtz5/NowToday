@@ -28,22 +28,7 @@
                 más populares.
             -->
             <h2>Servicios Populares</h2>
-            <div class="grid-servicio">
-
-                <article class="card-servicio">
-                    <img src="../static/imgs/masaje-facial.png" alt="Imagen de Masaje Facial">
-                    <h3>Masaje Facial</h3>
-                </article>
-
-                <article class="card-servicio">
-                    <img src="../static/imgs/masaje-sueco.png" alt="Imagen de Masaje Sueco">
-                    <h3>Masaje Sueco</h3>
-                </article>
-
-                <article class="card-servicio">
-                    <img src="../static/imgs/agua-termal.png" alt="Imagen de Agua Termal">
-                    <h3>Agua Termal</h3>
-                </article>
+            <div th:replace="~{fragments :: grid-servicio}">
             </div>
         </section>
 
@@ -54,4 +39,3 @@
     </main>
 
 </th:block>
-

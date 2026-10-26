@@ -1,0 +1,63 @@
+ <!-- Archivo HTML para almacenar fragmentos reutilizados en los htmls del proyecto -->
+ 
+ <!-- Fragmento de inicio, es el grid servicio -->
+<div th:fragment="grid-servicio" class="grid-servicio">
+
+    <article class="card-servicio">
+        <img th:src="@{/imgs/masaje-facial.png}" src="../static/imgs/masaje-facial.png" alt="Imagen de Masaje Facial">
+        <h3>Masaje Facial</h3>
+    </article>
+
+    <article class="card-servicio">
+        <img th:src="@{/imgs/masaje-sueco.png}" src="../static/imgs/masaje-sueco.png" alt="Imagen de Masaje Sueco">
+        <h3>Masaje Sueco</h3>
+    </article>
+
+    <article class="card-servicio">
+        <img th:src="@{/imgs/agua-termal.png}" src="../static/imgs/agua-termal.png" alt="Imagen de Agua Termal">
+        <h3>Agua Termal</h3>
+    </article>
+</div>
+
+<!-- Fragmento de catálogo, es el grid de categoría -->
+<div th:fragment="grid-consulta-servicio" class="grid-consulta-servicio">
+
+    <article class="tarjeta-servicio">
+        <div class="card-img">
+            <img th:src="@{/imgs/masaje-sueco.png}" src="../static/imgs/masaje-sueco.png">
+        </div>
+        <div class="tarjeta-contenido">
+            <h3>Masaje Sueco</h3>
+            <p>$300.00</p>
+            <p>45 min.</p>
+            <!--Botón que te lleva a consultar el servicio-->
+            <a href="agenda-usuario.html">Consultar</a>
+        </div>
+    </article>
+
+    <article class="tarjeta-servicio">
+        <div class="card-img">
+            <img th:src="@{/imgs/geotermal.jpg}" src="../static/imgs/geotermal.jpg">
+        </div>
+        <div class="tarjeta-contenido">
+            <h3>Geotermal</h3>
+            <p>$500.00</p>
+            <p>45 min.</p>
+            <!--Botón que te lleva a consultar el servicio-->
+            <a href="agenda-usuario.html">Consultar</a>
+        </div>
+    </article>
+
+    <article class="tarjeta-servicio">
+        <div class="card-img">
+            <img th:src="@{/imgs/aromaterapia.jpg}" src="../static/imgs/aromaterapia.jpg">
+        </div>
+        <div class="tarjeta-contenido">
+            <h3>Aroma Terapia</h3>
+            <p>$350.00</p>
+            <p>45 min.</p>
+            <!--Botón que te lleva a consultar el servicio-->
+            <a href="agenda-usuario.html">Consultar</a>
+        </div>
+    </article>
+</div>

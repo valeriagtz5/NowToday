@@ -11,5 +11,10 @@ public class AgendaController {
         return "inicio";
     }
 
+    @GetMapping("/catalogo")
+    public String mostrarCatalogo(){
+        return "catalogo";
+    }
+
 
 }
