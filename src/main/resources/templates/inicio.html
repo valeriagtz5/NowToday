@@ -1,0 +1,57 @@
+<th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+
+    <title>NowToday - Inicio</title>
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Tu pausa te espera.</h1>
+                <p>En NowToday Spa, el descanso que te mereces está a tu alcance.</p>
+                <!--Esta 'a' vendría siendo un botón, pero ahorita solo me estoy ocupando de la estructura-->
+                <a href="catalogo-admin.html">Ver Catálogo</a>
+            </div>
+            <div class="hero-imagen">
+                <img src="../static/imgs/entrada-spa.png" alt="Imagen principal del Spa">
+            </div>
+        </section>
+
+        <section class="entrada-catalogo">
+            <h2>Desconecta del estrés y regálate el descanso que mereces.</h2>
+            <!--Este también vendría siendo un botón, pero después le agrego esas especificaciones :b-->
+            <a class="btn-principal" href="crear-servicio-admin.html">Crear Servicio</a>
+        </section>
+
+        <section class="servicios-populares">
+            <!--
+                Aquí yo creo que sería una lista y se itera, la lista se obtendría de un método que regresará los tres servicios
+                más populares.
+            -->
+            <h2>Servicios Populares</h2>
+            <div class="grid-servicio">
+
+                <article class="card-servicio">
+                    <img src="../static/imgs/masaje-facial.png" alt="Imagen de Masaje Facial">
+                    <h3>Masaje Facial</h3>
+                </article>
+
+                <article class="card-servicio">
+                    <img src="../static/imgs/masaje-sueco.png" alt="Imagen de Masaje Sueco">
+                    <h3>Masaje Sueco</h3>
+                </article>
+
+                <article class="card-servicio">
+                    <img src="../static/imgs/agua-termal.png" alt="Imagen de Agua Termal">
+                    <h3>Agua Termal</h3>
+                </article>
+            </div>
+        </section>
+
+        <section class="banner">
+            <p>Agenda tu cita hoy.</p>
+        </section>
+
+    </main>
+
+</th:block>
+

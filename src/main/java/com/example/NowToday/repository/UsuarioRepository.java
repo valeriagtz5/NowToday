@@ -15,5 +15,5 @@ import java.util.Optional;
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     // Busca un usuario por su correo para el proceso de inicio de sesión
-    Optional<Usuario> findByCorreo(String correo);
+    Optional<Usuario> findByEmail(String correo);
 }

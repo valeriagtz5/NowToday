@@ -20,10 +20,11 @@ public class AuthInterceptor implements HandlerInterceptor {
             HttpServletResponse response,
             Object handler) throws Exception {
 
+        // Se indica que no se cree una sesion nueva si no existe una
         HttpSession session = request.getSession(false);
 
         // Si no hay sesión o no se ha guardado el usuario/rol, redirige al login
-        if (session == null || session.getAttribute("usuario") == null) {
+        if (session == null || session.getAttribute("usurio_id") == null) {
             response.sendRedirect("/login");
             return false;
         }

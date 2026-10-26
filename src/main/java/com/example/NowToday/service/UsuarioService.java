@@ -1,5 +1,6 @@
 package com.example.NowToday.service;
 
+import com.example.NowToday.model.Rol;
 import com.example.NowToday.model.Usuario;
 import com.example.NowToday.repository.UsuarioRepository;
 import jakarta.servlet.http.HttpSession;
@@ -27,16 +28,14 @@ public class UsuarioService implements IUsuarioService {
 
     @Override
     public Usuario registrarUsuario(Usuario usuario) {
-        usuario.setPassword(
-                passwordEncoder.encode(usuario.getPassword())
-        );
-
+        usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
+        usuario.setRol(Rol.CLIENTE);
         return usuarioRepository.save(usuario);
     }
 
     @Override
-    public Usuario autenticarUsuario(String correo, String password) {
-        Optional<Usuario> usuarioOpt = usuarioRepository.findByCorreo(correo);
+    public Usuario autenticarUsuario(String email, String password) {
+        Optional<Usuario> usuarioOpt = usuarioRepository.findByEmail(email);
 
         if (usuarioOpt.isPresent()) {
             Usuario usuario = usuarioOpt.get();
@@ -56,6 +55,8 @@ public class UsuarioService implements IUsuarioService {
                 return usuarioOpt.get();
             }
         }
+
         return null;
     }
+
 }
