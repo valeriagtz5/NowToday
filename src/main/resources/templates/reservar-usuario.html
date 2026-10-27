@@ -1,0 +1,47 @@
+<th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+    <title>NowToday - Reservar Cita</title>
+    <main>
+        <!--Majo cuando salgas de clase averigua cómo jalar el servicio para agendarlo!!!-->
+        <h1>Masaje Facial</h1>
+        <section class="img-servicio">
+            <img src="imagen1.png">
+        </section>
+
+        <section class="detalles-servicio">
+            <h2>Detalles del Tratamiento</h2>
+            <h4>Costo: $800.00</h4>
+            <small>IVA incluido. No contempla propinas.</small>
+            <h4>Duración: 1 hr 30 min</h4>
+            <small>La sesión se puede extender hasta <strong>15</strong> minutos.</small>
+        </section>
+
+        <section class="descripcion-servicio">
+            <h3>Descripción</h3>
+            <p>
+                Relajante masaje facial realizado con hierbas naturales, cultivadas desde nuestras propias áreas verdes;
+                este masaje sirve como un excelente exfoliante y rejuvenecedor facial, además de que cuenta con masaje
+                de hombros
+                y cuello para otorgar la máxima relajación!
+            </p>
+            <div class="beneficios">
+                <h3>Beneficios</h3>
+                <ul>
+                    <li>Rejuvenece la piel.</li>
+                    <li>Otorga brillo.</li>
+                    <li>Exfolia.</li>
+                    <li>Elimina impurezas.</li>
+                    <li>Reduce el estrés.</li>
+                </ul>
+                <img src="imagen3.png">
+            </div>
+        </section>
+
+        <section class="calendario-agendar">
+            <input type="date">
+        </section>
+
+        <section class="banner">
+            <p>Agenda tu cita hoy.</p>
+        </section>
+    </main>
+</th:block>

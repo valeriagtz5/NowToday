@@ -3,6 +3,7 @@ package com.example.NowToday.repository;
 import com.example.NowToday.model.EstadoReserva;
 import com.example.NowToday.model.Reserva;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -19,5 +20,6 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
     List<Reserva> findByUsuarioId(Long usuarioId);
 
     // Obtiene reservas filtradas por su estado (PENDIENTE, CONFIRMADA, etc.)
-    List<Reserva> findByEstado(EstadoReserva estado);
+    @Query("SELECT r FROM reservas r WHERE LOWER(r.estado) LIKE LOWER(CONCAT('%', :estado, '%')) and usuario_id = :id_usuario")
+    List<Reserva> findByEstado(EstadoReserva estado, Long id_usuario);
 }

@@ -1,0 +1,58 @@
+<th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+    <title>NowToday - Mis Reservaciones</title>
+    <main>
+        <h1>Mis Reservaciones</h1>
+        <hr>
+        <!-- Barra de Búsqueda y Filtros -->
+        <section class="filtro-reservas">
+            <label for="select-filtro">Buscar por:</label>
+
+            <select id="select-filtro" class="select-buscar">
+                <option value="">Selecciona una opción</option>
+                <option value="fecha">Fecha</option>
+                <option value="servicio">Servicio</option>
+                <option value="estado">Estado</option>
+            </select>
+
+            <input type="text" class="input-buscar" placeholder="Primero selecciona una opción">
+        </section>
+
+        <!-- Card de Reservación Activa -->
+        <section class="contenedor-reservaciones">
+            <article class="card-reservacion">
+                <div class="card-reservacion-img">
+                    <img src="../static/imgs/entrada-spa.png" alt="Masaje Facial">
+                </div>
+
+                <div class="card-reservacion-info">
+                    <h3>Masaje Facial</h3>
+
+                    <div class="info-fila">
+                        <span class="label">Fecha y hora:</span>
+                        <span class="valor">30 Sep - 9:30 a.m.</span>
+                    </div>
+
+                    <div class="info-fila">
+                        <span class="label">Costo:</span>
+                        <span class="valor">$800.00</span>
+                    </div>
+
+                    <div class="info-fila">
+                        <span class="label">Estado:</span>
+                        <span class="valor">Pendiente</span>
+                    </div>
+
+                    <p class="nota-cancelacion">Favor de cancelar cita con un día de anticipación por lo menos.</p>
+                </div>
+
+                <div class="card-reservacion-acciones">
+                    <button type="button" class="btn-cancelar-reserva">Cancelar</button>
+                    <button type="button" class="btn-confirmar-reserva">Confirmar</button>
+                </div>
+            </article>
+        </section>
+
+        <h2>Reservaciones pasadas</h2>
+        <hr>
+    </main>
+</th:block>
