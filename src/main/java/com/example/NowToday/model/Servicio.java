@@ -27,8 +27,10 @@ public class Servicio {
     @Column(nullable = false)
     private Double costo;
 
+    @Column
     private String urlImagen;
 
+    @Column(nullable = false)
     private Boolean activo = true;
 
     @Column(nullable = false)

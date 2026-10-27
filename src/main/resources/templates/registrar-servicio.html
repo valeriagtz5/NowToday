@@ -4,127 +4,38 @@
 
     <main>
 
-        <main class="pagina--gris">
-            <form th:action="@{registrar-servicio}"  th:object="${servicio}" method="post" class="panel">
+        <main>
 
-                <h1 class="panel__titulo">Registrar Servicio</h1>
-                <hr class="panel__divisor">
+            <form th:action="@{/registrar-servicio}" th:object="${servicio}" method="post" enctype="multipart/form-data">
+                <h1>Registrar Servicio</h1>
 
-                <!-- Imagen + datos básicos -->
-                <section class="registrar-servicio__cabecera">
-                    
-                    <div>
-                        <img class="registrar-servicio__imagen" id="vista-previa"
-                             th:src="@{/imgs/entrada-spa.png}" alt="Vista previa de la imagen del servicio">
+                <label for="imagen">Imagen</label>
+                <input type="file" id="imagen" name="imagen" accept="image/*">
 
-                        <label for="imagen" class="btn btn--texto registrar-servicio__subir">
-                            <img class="icono" th:src="@{/imgs/icono-lapiz.png}" alt=""> Subir imagen
-                        </label>
-                        <input type="file" id="imagen" name="imagen" accept="image/*" hidden>
-                    </div>
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" th:field="*{nombre}">
 
-                    <div class="registrar-servicio__info">
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion" th:field="*{descripcion}"></textarea>
 
-                        <label for="nombre">Nombre</label>
-                        <input type="text" id="nombre" name="nombre" th:field="*{nombre}">
+                <label for="costo">Costo</label>
+                <input type="number" id="costo" th:field="*{costo}">
 
-                        <label for="descripcion">Descripción</label>
-                        <textarea name="descripcion" id="descripcion" cols="30" rows="10" th:field="*{descripcion}"></textarea>
+                <label for="duracion">Duración</label>
+                <input type="number" id="duracion" th:field="*{duracionMinutos}">
 
-                        <label for="costo">Costo</label>
-                        <input type="number" id="costo" name="costo" th:field="*{costo}">
+                <label for="fechaInicio">Fecha Inicio</label>
+                <input type="date" id="fechaInicio" name="fechaInicio">
 
-                        <label for="duracion">Duración</label>
-                        <input type="number" id="duracion" name="duracion" th:field="*{duracion}">
+                <label for="fechaFin">Fecha Fin</label>
+                <input type="date" id="fechaFin" name="fechaFin">
 
-                    </div>
-
-                </section>
-
-                <!-- Horarios y bloqueos -->
-                <section class="registrar-servicio__horarios">
-
-                    <!-- Definir horarios -->
-                    <div>
-                        <h2 class="registrar-servicio__subtitulo">Definir horarios</h2>
-
-                        <div class="calendario">
-                            <div class="calendario__cabecera">
-                                <button type="button" class="calendario__nav" aria-label="Mes anterior">&lt;</button>
-                                <select class="select input--chico" aria-label="Mes"><option>Oct</option></select>
-                                <select class="select input--chico" aria-label="Año"><option>2026</option></select>
-                                <button type="button" class="calendario__nav" aria-label="Mes siguiente">&gt;</button>
-                            </div>
-                            <div class="calendario__semana">
-                                <span>Do</span><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span>
-                            </div>
-                            <!-- Octubre 2026 fijo por ahora: el 1 cae en jueves (4 espacios antes) -->
-                            <div class="calendario__dias">
-                                <span th:each="i : ${#numbers.sequence(1, 4)}"></span>
-                                <button type="button" class="calendario__dia" th:each="d : ${#numbers.sequence(1, 31)}" th:text="${d}">1</button>
-                            </div>
-                        </div>
-
-                        <div class="registrar-servicio__form">
-                            <div class="registrar-servicio__pildora">
-                                <label for="dias">Días:</label>
-                                <input class="input input--pildora" type="text" th:field="*{dias}" placeholder="Lu - Vi" readonly>
-                            </div>
-                            <div class="registrar-servicio__pildora">
-                                <label for="horaInicio">De:</label>
-                                <input class="input input--pildora" type="time" th:field="*{horaInicio}">
-                            </div>
-                            <div class="registrar-servicio__pildora">
-                                <label for="horaFin">Hasta:</label>
-                                <input class="input input--pildora" type="time" th:field="*{horaFin}">
-                            </div>
-                            <div class="registrar-servicio__pildora">
-                                <label for="intervalo">Intervalo:</label>
-                                <input class="input input--pildora" type="number" th:field="*{intervalo}" min="5" step="5" placeholder="90 min">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Bloquear fechas/rangos -->
-                    <div>
-                        <h2 class="registrar-servicio__subtitulo">Bloquear fechas/rangos</h2>
-
-                        <div class="calendario">
-                            <div class="calendario__cabecera">
-                                <button type="button" class="calendario__nav" aria-label="Mes anterior">&lt;</button>
-                                <select class="select input--chico" aria-label="Mes"><option>Oct</option></select>
-                                <select class="select input--chico" aria-label="Año"><option>2026</option></select>
-                                <button type="button" class="calendario__nav" aria-label="Mes siguiente">&gt;</button>
-                            </div>
-                            <div class="calendario__semana">
-                                <span>Do</span><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span>
-                            </div>
-                            <div class="calendario__dias">
-                                <span th:each="i : ${#numbers.sequence(1, 4)}"></span>
-                                <button type="button" class="calendario__dia" th:each="d : ${#numbers.sequence(1, 31)}" th:text="${d}">1</button>
-                            </div>
-                        </div>
-
-                        <div class="registrar-servicio__form">
-                            <div class="registrar-servicio__pildora">
-                                <label for="bloqueoDesde">De:</label>
-                                <input class="input input--pildora" type="time" th:field="*{bloqueoDesde}">
-                            </div>
-                            <div class="registrar-servicio__pildora">
-                                <label for="bloqueoHasta">Hasta:</label>
-                                <input class="input input--pildora" type="time" th:field="*{bloqueoHasta}">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Acciones -->
-                    <div class="registrar-servicio__acciones">
-                        <button type="submit" class="btn btn--info">Guardar</button>
-                        <a class="btn btn--peligro" th:href="@{/admin/catalogo}">Cancelar</a>
-                    </div>
-                </section>
-
+                <div>
+                    <button type="submit">Guardar</button>
+                    <a th:href="@{/inicio}">Cancelar</a>
+                </div>
             </form>
+
         </main>
 
     </main>
