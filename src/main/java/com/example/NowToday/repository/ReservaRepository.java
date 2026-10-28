@@ -19,7 +19,7 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
     // Obtiene todas las reservas de un usuario en específico (cliente)
     List<Reserva> findByUsuarioId(Long usuarioId);
 
-    // Obtiene reservas filtradas por su estado (PENDIENTE, CONFIRMADA, etc.)
-    @Query("SELECT r FROM reservas r WHERE LOWER(r.estado) LIKE LOWER(CONCAT('%', :estado, '%')) and usuario_id = :id_usuario")
+    @Query("SELECT r FROM Reserva r WHERE LOWER(r.estado) LIKE LOWER(CONCAT('%', :estado, '%')) and r.usuario.id = :id_usuario")
     List<Reserva> findByEstado(EstadoReserva estado, Long id_usuario);
+    // Obtiene reservas filtradas por su estado (PENDIENTE, CONFIRMADA, etc.)
 }
