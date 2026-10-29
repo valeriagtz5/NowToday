@@ -12,6 +12,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.time.DayOfWeek;
+import java.time.LocalTime;
+import java.util.List;
+
 @Controller
 public class ServicioController {
 
@@ -21,15 +25,34 @@ public class ServicioController {
     @GetMapping("/registrar-servicio")
     public String mostrarRegistroServicio(Model model) {
         model.addAttribute("servicio", new Servicio());
-        model.addAttribute("Horario", new HorarioAtencion());
+        model.addAttribute("horario", new HorarioAtencion());
+
         return "registrar-servicio";
     }
 
     @PostMapping("/registrar-servicio")
     public String procesarRegistroServicio(
             @ModelAttribute Servicio servicio,
-            @RequestParam("imagen") MultipartFile imagen
+            @RequestParam("imagen") MultipartFile imagen,
+            @RequestParam(value = "dias", required = false) List<DayOfWeek> dias,
+            @ModelAttribute("horaApertura") LocalTime horaApertua,
+            @ModelAttribute("horaCierre") LocalTime horaCierre
+
     ) {
+
+        if (dias != null && !dias.isEmpty()) {
+            for (DayOfWeek dia : dias) {
+                HorarioAtencion horario = new HorarioAtencion();
+                horario.setDiaSemana(dia);
+                horario.setHoraApertura(horaApertua);
+                horario.setHoraCierre(horaCierre);
+
+                // Establecemos la relacíón bidireccional
+                horario.setServicio(servicio);
+                servicio.getHorariosAtencion().add(horario);
+            }
+        }
+
         servicioService.registrarServicio(servicio, imagen);
         return "redirect:/registrar-servicio?registrado=true";
     }
