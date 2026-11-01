@@ -5,6 +5,7 @@
         <h1>Catálogo</h1>
 
         <div th:if="${param.servicioRegistrado}" style="color: #26a599; text-align: center; margin-bottom: 15px; font-weight: 600;">¡Registro de servicio exitoso!</div>
+        <div th:if="${param.servicioEditado}" style="color: #26a599; text-align: center; margin-bottom: 15px; font-weight: 600;">¡Servicio actualizado!</div>
 
         <section class="categoria-servicio">
             <p th:if="${#lists.isEmpty(servicios)}">Aún no hay servicios disponibles.</p>

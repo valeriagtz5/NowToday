@@ -4,8 +4,10 @@
 
     <main>
 
+        <!-- El método post será dirigido a un lugar diferente dependiendo si va a editar un servicio-->
         <form th:action="${servicio.id == null} ? @{/registrar-servicio} : @{/admin/servicios/{id}/editar(id=${servicio.id})}"
               th:object="${servicio}" method="post" enctype="multipart/form-data">
+
             <h1 th:text="${servicio.id == null} ? 'Registrar servicio' : 'Editar servicio'">Registrar servicio</h1>
             <br>
             <label for="nombre">Nombre</label>
@@ -15,36 +17,43 @@
             <textarea id="descripcion" th:field="*{descripcion}"></textarea>
             <br>
             <label for="costo">Costo</label>
-            <input type="number" id="costo" th:field="*{costo}">
+            <input type="number" id="costo" step="0.01" min="0" th:field="*{costo}" required>
             <br>
             <label for="duracion">Duración (minutos)</label>
             <input type="number" id="duracion" th:field="*{duracionMinutos}">
             <br>
             <label for="imagen">Imagen</label>
+            <img th:if="${servicio.id != null}" th:src="@{/uploads/{img}(img=${servicio.urlImagen})}" alt="Imagen actual" width="120">
             <input type="file" id="imagen" name="imagen" accept="image/*">
             <br>
 
-            <label><input type="checkbox" name="dias" value="MONDAY"> Lu</label>
-            <label><input type="checkbox" name="dias" value="TUESDAY"> Ma</label>
-            <label><input type="checkbox" name="dias" value="WEDNESDAY"> Mi</label>
-            <label><input type="checkbox" name="dias" value="THURSDAY"> Ju</label>
-            <label><input type="checkbox" name="dias" value="FRIDAY"> Vi</label>
-            <label><input type="checkbox" name="dias" value="SATURDAY"> Sa</label>
-            <label><input type="checkbox" name="dias" value="SUNDAY"> Do</label>
+            <label><input type="checkbox" name="dias" value="MONDAY"
+                          th:checked="${diasSeleccionados.contains('MONDAY')}"> Lu</label>
+            <label><input type="checkbox" name="dias" value="TUESDAY"
+                          th:checked="${diasSeleccionados.contains('TUESDAY')}"> Ma</label>
+            <label><input type="checkbox" name="dias" value="WEDNESDAY"
+                          th:checked="${diasSeleccionados.contains('WEDNESDAY')}"> Mi</label>
+            <label><input type="checkbox" name="dias" value="THURSDAY"
+                          th:checked="${diasSeleccionados.contains('THURSDAY')}"> Ju</label>
+            <label><input type="checkbox" name="dias" value="FRIDAY"
+                          th:checked="${diasSeleccionados.contains('FRIDAY')}"> Vi</label>
+            <label><input type="checkbox" name="dias" value="SATURDAY"
+                          th:checked="${diasSeleccionados.contains('SATURDAY')}"> Sa</label>
+            <label><input type="checkbox" name="dias" value="SUNDAY"
+                          th:checked="${diasSeleccionados.contains('SUNDAY')}"> Do</label>
 
             <br>
             <label for="horaApertura">Hora inicio</label>
-            <input type="time" id="horaApertura" name="horaApertura">
+            <input type="time" id="horaApertura" name="horaApertura" th:value="${horaApertura}">
             <br>
             <label for="horaCierre">Hora cierre</label>
-            <input type="time" id="horaCierre" name="horaCierre">
+            <input type="time" id="horaCierre" name="horaCierre" th:value="${horaCierre}">
             <br>
             <div>
                 <button type="submit">Guardar</button>
                 <a th:href="@{/catalogo}">Cancelar</a>
             </div>
         </form>
-
 
     </main>
 
