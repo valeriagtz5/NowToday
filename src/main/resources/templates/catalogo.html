@@ -3,31 +3,16 @@
     <title> Catálogo - New Today</title>
     <main>
         <h1>Catálogo</h1>
-        <!--Categoría 1-->
+
+        <div th:if="${param.servicioRegistrado}" style="color: #26a599; text-align: center; margin-bottom: 15px; font-weight: 600;">¡Registro de servicio exitoso!</div>
+
         <section class="categoria-servicio">
-            <header class="categoria">
-                <h2>Terapia Corporal</h2>
-            </header>
-            <div th:replace="~{fragments :: grid-consulta-servicio}">
+            <p th:if="${#lists.isEmpty(servicios)}">Aún no hay servicios disponibles.</p>
+
+            <div th:unless="${#lists.isEmpty(servicios)}"
+                 th:replace="~{fragments :: grid-consulta-servicio(${servicios})}">
             </div>
         </section>
 
-        <!--Categoría 2-->
-        <section class="categoria-servicio">
-            <header class="categoria">
-                <h2>Tratamientos Faciales</h2>
-            </header>
-            <div th:replace="~{fragments :: grid-consulta-servicio}">
-            </div>
-        </section>
-
-        <!--Categoría 3-->
-        <section class="categoria-servicio">
-            <header class="categoria">
-                <h2>Hidroterapias</h2>
-            </header>
-            <div th:replace="~{fragments :: grid-consulta-servicio}">
-            </div>
-        </section>
     </main>
 </th:block>

@@ -38,6 +38,10 @@ public class ServicioService {
         return servicioRepository.findAll();
     }
 
+    public List<Servicio> obtenerActivos() {
+        return servicioRepository.findByActivoTrue();
+    }
+
     public Servicio obtenerPorId(Long id) {
         return servicioRepository.findById(id).orElse(null);
     }

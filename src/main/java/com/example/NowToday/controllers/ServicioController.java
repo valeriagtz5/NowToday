@@ -1,5 +1,6 @@
 package com.example.NowToday.controllers;
 
+import com.example.NowToday.model.BloqueoHorario;
 import com.example.NowToday.model.HorarioAtencion;
 import com.example.NowToday.model.Servicio;
 import com.example.NowToday.service.ServicioService;
@@ -27,7 +28,7 @@ public class ServicioController {
         model.addAttribute("servicio", new Servicio());
         model.addAttribute("horario", new HorarioAtencion());
 
-        return "registrar-servicio";
+        return "formulario-servicio";
     }
 
     @PostMapping("/registrar-servicio")
@@ -54,7 +55,7 @@ public class ServicioController {
         }
 
         servicioService.registrarServicio(servicio, imagen);
-        return "redirect:/registrar-servicio?registrado=true";
+        return "redirect:/catalogo?servicioRegistrado=true";
     }
 
 }

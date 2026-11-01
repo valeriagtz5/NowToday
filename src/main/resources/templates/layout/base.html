@@ -24,7 +24,7 @@
 
                         <!-- Se muestran siempre -->
                         <li><a th:href="@{/inicio}">Inicio</a></li>
-                        <li><a th:href="@{/}">Catalogo</a></li>
+                        <li><a th:href="@{/catalogo}">Catalogo</a></li>
 
                         <th:block th:if="${session.usuario_id == null}">
                             <li><a th:href="@{/login}">Iniciar sesión</a></li>

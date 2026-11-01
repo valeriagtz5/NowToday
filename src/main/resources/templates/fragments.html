@@ -19,47 +19,22 @@
     </article>
 </div>
 
-<!-- Fragmento de catálogo, es el grid de categoría -->
-<div th:fragment="grid-consulta-servicio" class="grid-consulta-servicio">
+ <!-- Fragmento de catálogo, es el grid de categoría -->
+ <div th:fragment="grid-consulta-servicio(servicios)" class="grid-consulta-servicio">
 
-    <article class="tarjeta-servicio">
-        <div class="card-img">
-            <img th:src="@{/imgs/masaje-sueco.png}" src="../static/imgs/masaje-sueco.png">
-        </div>
-        <div class="tarjeta-contenido">
-            <h3>Masaje Sueco</h3>
-            <p>$300.00</p>
-            <p>45 min.</p>
-            <!--Botón que te lleva a consultar el servicio-->
-            <a href="agenda-usuario.html">Consultar</a>
-        </div>
-    </article>
+     <article class="tarjeta-servicio" th:each="s : ${servicios}">
+         <div class="card-img">
+             <img th:src="@{/uploads/{img}(img=${s.urlImagen})}" th:alt="${s.nombre}">
+         </div>
+         <div class="tarjeta-contenido">
+             <h3 th:text="${s.nombre}">Nombre</h3>
+             <p th:text="'$' + ${#numbers.formatDecimal(s.costo, 1, 'COMMA', 2, 'POINT')}">$0.00</p>
+             <p th:text="${s.duracionMinutos} + ' min.'">45 min.</p>
+             <a th:href="@{/admin/servicios/{id}/editar(id=${s.id})}">Editar</a>
+             <a th:href="@{/admin/servicios/{id}/bloqueos(id=${s.id})}">Bloqueos</a>
+         </div>
+     </article>
 
-    <article class="tarjeta-servicio">
-        <div class="card-img">
-            <img th:src="@{/imgs/geotermal.jpg}" src="../static/imgs/geotermal.jpg">
-        </div>
-        <div class="tarjeta-contenido">
-            <h3>Geotermal</h3>
-            <p>$500.00</p>
-            <p>45 min.</p>
-            <!--Botón que te lleva a consultar el servicio-->
-            <a href="agenda-usuario.html">Consultar</a>
-        </div>
-    </article>
-
-    <article class="tarjeta-servicio">
-        <div class="card-img">
-            <img th:src="@{/imgs/aromaterapia.jpg}" src="../static/imgs/aromaterapia.jpg">
-        </div>
-        <div class="tarjeta-contenido">
-            <h3>Aroma Terapia</h3>
-            <p>$350.00</p>
-            <p>45 min.</p>
-            <!--Botón que te lleva a consultar el servicio-->
-            <a href="agenda-usuario.html">Consultar</a>
-        </div>
-    </article>
-</div>
+ </div>
 
  <div th:fragment=""></div>
