@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -31,6 +32,14 @@ public class ServicioService {
         servicio.setUrlImagen(nombreArchivo);
         return servicioRepository.save(servicio);
 
+    }
+
+    public List<Servicio> obtenerTodos() {
+        return servicioRepository.findAll();
+    }
+
+    public Servicio obtenerPorId(Long id) {
+        return servicioRepository.findById(id).orElse(null);
     }
 
     private String guardarImagenLocal(MultipartFile portada) {
