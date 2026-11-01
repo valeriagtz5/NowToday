@@ -6,127 +6,68 @@
             <h1 class="agenda-titulo">Agendar</h1>
             <hr class="agenda-divider">
 
-            <form class="agendar-form">
+            <form class="agendar-form" th:action="@{/reservar-admin}" th:object="${reserva}" method="post">
+                <input type="hidden" th:field="*{servicio.id}" th:value="${idServicio}" />
+                <input type="hidden" th:field="*{fechaHora}" />
                 <div class="agendar-seccion-superior">
 
-                    <!-- Filtros por categoria y servicio-->
                     <div class="agendar-filtros">
                         <div class="control-grupo-inline">
-                            <label for="categoria">Categoria</label>
-                            <select id="categoria" name="categoria" class="select-input">
-                                <option value="terapia-corporal">Terapia Corporal</option>
-                            </select>
-                        </div>
-
-                        <div class="control-grupo-inline">
-                            <label for="servicio">Servicio</label>
-                            <select id="servicio" name="servicio" class="select-input">
-                                <option value="masaje-sueco">Masaje Sueco</option>
+                            <label for="servicioSelect">Servicio</label>
+                            <select id="servicioSelect" name="servicioId" class="select-input"
+                                onchange="location.href='?servicioId=' + this.value + '&fecha=[[${fechaSeleccionada}]]';">
+                                <option th:each="serv : ${servicios}" th:value="${serv.id}" th:text="${serv.nombre}"
+                                    th:selected="${serv.id == servicioIdSeleccionado}">
+                                    servicio
+                                </option>
                             </select>
                         </div>
                     </div>
 
-                    <!-- Calendario y citas disponibles -->
                     <div class="agendar-calendario-card">
 
-                        <!-- Calendario -->
                         <div class="calendario-widget">
-                            <div class="cal-header">
-                                <button type="button" class="cal-nav-btn">&lt;</button>
-                                <div class="cal-selects">
-                                    <select name="mes" class="cal-select">
-                                        <option value="09">Sep</option>
-                                    </select>
-                                    <select name="anio" class="cal-select">
-                                        <option value="2026">2026</option>
-                                    </select>
-                                </div>
-                                <button type="button" class="cal-nav-btn">&gt;</button>
-                            </div>
-
-                            <div class="cal-dias-semana">
-                                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-                            </div>
-
-                            <div class="cal-grid">
-                                <button type="button" class="cal-dia">1</button>
-                                <button type="button" class="cal-dia">2</button>
-                                <button type="button" class="cal-dia">3</button>
-                                <button type="button" class="cal-dia">4</button>
-                                <button type="button" class="cal-dia">5</button>
-                                <button type="button" class="cal-dia">6</button>
-                                <button type="button" class="cal-dia">7</button>
-                                <button type="button" class="cal-dia">8</button>
-                                <button type="button" class="cal-dia">9</button>
-                                <button type="button" class="cal-dia">10</button>
-                                <button type="button" class="cal-dia">11</button>
-                                <button type="button" class="cal-dia">12</button>
-                                <button type="button" class="cal-dia">13</button>
-                                <button type="button" class="cal-dia">14</button>
-                                <button type="button" class="cal-dia">15</button>
-                                <button type="button" class="cal-dia">16</button>
-                                <button type="button" class="cal-dia">17</button>
-                                <button type="button" class="cal-dia">18</button>
-                                <button type="button" class="cal-dia">19</button>
-                                <button type="button" class="cal-dia">20</button>
-                                <button type="button" class="cal-dia">21</button>
-                                <button type="button" class="cal-dia">22</button>
-                                <button type="button" class="cal-dia">23</button>
-                                <button type="button" class="cal-dia">24</button>
-                                <button type="button" class="cal-dia">25</button>
-                                <button type="button" class="cal-dia">26</button>
-                                <button type="button" class="cal-dia">27</button>
-                                <button type="button" class="cal-dia">28</button>
-                                <button type="button" class="cal-dia">29</button>
-                                <button type="button" class="cal-dia seleccionado">30</button>
-                                <button type="button" class="cal-dia otro-mes">1</button>
-                                <button type="button" class="cal-dia otro-mes">2</button>
-                                <button type="button" class="cal-dia otro-mes">3</button>
-                                <button type="button" class="cal-dia otro-mes">4</button>
-                            </div>
+                            <input type="date" name="fecha" th:value="${fechaSeleccionada}"
+                                onchange="location.href='?servicioId=[[${servicioIdSeleccionado}]]&fecha=' + this.value;"/>
                         </div>
 
-                        <!-- Citas disponibles -->
                         <div class="citas-disponibles-widget">
                             <h3 class="citas-titulo">Citas disponibles</h3>
-                            <p class="citas-fecha">30 Sep</p>
+                            <p class="citas-fecha" th:text="${#temporals.format(fechaSeleccionada, 'dd MMM')}">fecha seleccionada
+                            </p>
+
                             <div class="citas-horas">
-                                <button type="button" class="btn-hora">9:30 a.m.</button>
-                                <button type="button" class="btn-hora">11:30 a.m.</button>
-                                <button type="button" class="btn-hora">1:30 p.m.</button>
+                                <a th:each="bloqueHora : ${horariosDisponibles}"
+                                    th:href="@{/reservar-admin(servicioId=${servicioIdSeleccionado}, fecha=${fechaSeleccionada}, hora=${bloqueHora})}"
+                                    class="btn-hora"
+                                    th:classappend="${bloqueHora == horaSeleccionada} ? 'seleccionado' : ''"
+                                    th:text="${#temporals.format(bloqueHora, 'h:mm a')}">
+                                    hora
+                                </a>
+
+                                <p th:if="${#lists.isEmpty(horariosDisponibles)}">No hay citas disponibles para la fecha seleccionada.</p>
                             </div>
                         </div>
                     </div>
 
                 </div>
 
-                <!-- Datos del cliente -->
                 <div class="agendar-datos-cliente">
                     <div class="form-grupo-fila">
                         <label>Nombre del cliente</label>
-                        <input type="text" class="input-texto" placeholder="Ej. Martha García">
-                    </div>
-
-                    <div class="form-grupo-fila">
+                        <input type="text" th:field="*{nombreCliente}" class="input-texto" required>
                         <label>Número de teléfono</label>
-                        <input type="tel" class="input-texto" placeholder="Ej. 1122334455">
-                    </div>
-
-                    <div class="form-grupo-fila">
+                        <input type="tel" th:field="*{telCliente}" class="input-numero" required>
                         <label>Correo</label>
-                        <input type="email" class="input-texto" placeholder="Ej. cliente@correo.com">
-                    </div>
-
-                    <div class="form-grupo-fila">
+                        <input type="email" th:field="*{correoCliente}" class="input-email" required>
                         <label>Detalle</label>
-                        <input type="text" class="input-texto" placeholder="Ej. Ninguno">
+                        <input type="text" th:field="*{notas}" class="input-texto" required>
                     </div>
                 </div>
 
-                <!-- Botones de acción -->
                 <div class="agendar-acciones">
-                    <button type="submit" class="btn-agendar">Agendar</button>
-                    <button type="button" class="btn-cancelar">Cancelar</button>
+                    <button type="submit" class="btn-agendar" th:disabled="${horaSeleccionada == null}">Agendar</button>
+                    <a th:href="@{/reservaciones-agendadas}" class="btn-cancelar">Cancelar</a>
                 </div>
             </form>
         </div>

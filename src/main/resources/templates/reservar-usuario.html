@@ -1,43 +1,88 @@
 <th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
-    <title>NowToday - Reservar Cita</title>
-    <main>
-        <!--Majo cuando salgas de clase averigua cómo jalar el servicio para agendarlo!!!-->
-        <h1>Masaje Facial</h1>
+    <title th:text="'NowToday - ' + ${servicio.nombre}">NowToday - Reservar Cita</title>
+    <main class="reserva-container">
+        <h1 th:text="${servicio.nombre}">Masaje Facial</h1>
         <section class="img-servicio">
-            <img src="imagen1.png">
+            <img th:src="@{${servicio.imagenUrl}}" alt="imagen-servicio">
         </section>
 
         <section class="detalles-servicio">
             <h2>Detalles del Tratamiento</h2>
-            <h4>Costo: $800.00</h4>
+            <h4 th:text="'Costo: $' + ${servicio.costo}">Costo: $800.00</h4>
             <small>IVA incluido. No contempla propinas.</small>
-            <h4>Duración: 1 hr 30 min</h4>
+            <h4 th:text="'Duración: ' + ${servicio.duracionMinutos} + ' min'">Duración: 1 hr 30 min</h4>
             <small>La sesión se puede extender hasta <strong>15</strong> minutos.</small>
         </section>
 
         <section class="descripcion-servicio">
             <h3>Descripción</h3>
-            <p>
-                Relajante masaje facial realizado con hierbas naturales, cultivadas desde nuestras propias áreas verdes;
-                este masaje sirve como un excelente exfoliante y rejuvenecedor facial, además de que cuenta con masaje
-                de hombros
-                y cuello para otorgar la máxima relajación!
+            <p th:text="${servicio.descripcion}">
+                beneficios...
             </p>
-            <div class="beneficios">
+            <!-- 
+                es un 'if' porque no necesariamente todos los servicios tendrán beneficios, podrían tener daños.
+                on a side note, falta ponerle atributo de beneficios al modelo de servicio, lol.
+             -->
+            <div class="beneficios" th:if="${servicio.beneficios != null}">
                 <h3>Beneficios</h3>
                 <ul>
-                    <li>Rejuvenece la piel.</li>
-                    <li>Otorga brillo.</li>
-                    <li>Exfolia.</li>
-                    <li>Elimina impurezas.</li>
-                    <li>Reduce el estrés.</li>
+                    <li th:each="beneficio : ${servicio.beneficios}" th:text="{$beneficio}">beneficio...</li>
                 </ul>
-                <img src="imagen3.png">
+                <!--
+                    tmb se ocupa la foto esa de los beneficios, justo como lo habíamos planteado en el figma
+                -->
+                <img th:src="@{${servicio.imagenBeneficio}}" alt="imagen-beneficio">
             </div>
         </section>
 
+        <!-- falta ver q onda con el calendario -->
         <section class="calendario-agendar">
-            <input type="date">
+            <div class="agendar-calendario-card">
+                <div class="calendario-widget">
+                    <form th:action="@{/reservar-usuario/{id}(id=${servicio.id})}" method="get">
+                        <label for="fecha">Seleccionar fecha:</label>
+                        <input type="date" id="fecha" name="fecha" th:value="${fechaSeleccionada}"
+                            onchange="this.form.submit()" />
+                    </form>
+                </div>
+
+                <div class="citas-disponibles-widget">
+                    <h3 class="citas-titulo">Citas disponibles</h3>
+                    <p class="citas-fecha" th:text="${#temporals.format(fechaSeleccionada, 'dd MMM')}">fecha
+                        seleccionada</p>
+
+                    <div class="citas-horas">
+                        <a th:each="bloqueHora : ${horariosDisponibles}"
+                            th:href="@{/reservar-usuario/{id}(id=${servicio.id}, fecha=${fechaSeleecionada}, hora=${bloqueHora})}"
+                            class="btn-hora" th:text="${#temporals.format(bloqueHora, 'h:mm a')}">
+                            hora
+                        </a>
+
+                        <p th:if="${#lists.isEmpty(horariosDisponibles)}">No hay horarios disponibles para la fecha
+                            seleccionada.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div th:if="${horaSeleccionada != null}" class="modal-overlay">
+                <div class="modal-content">
+                    <a th:href="@{/reservar-usuario/{id}(id=${servicio.id}, fecha=${fechaSeleccionada})}"
+                        class="modal-cerrar">X</a>
+                    <h2>Reservar</h2>
+                    <div class="resumen-servicio">
+                        <h3>Servicio</h3>
+                        <p th:text="${servicio.nombre}">Masaje Facial</p>
+                        <p th:text="${temporals.format(reserva.fechaHora, 'dd/MMM h:mm a')}">fecha hora</p>
+                    </div>
+
+                    <form th:action="@{/reservar-usuario}" th:object="${reserva}" method="post">
+                        <input type="hidden" th:field="*{servicio.id}" />
+                        <input type="hidden" th:field="*{fechaHora}" />
+                        <input type="hidden" name="usuario.id" value="1" />
+                        <button type="submit" class="btn-confirmar-reserva">Reservar</button>
+                    </form>
+                </div>
+            </div>
         </section>
 
         <section class="banner">
