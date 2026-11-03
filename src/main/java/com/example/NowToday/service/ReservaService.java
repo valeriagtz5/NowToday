@@ -119,6 +119,6 @@ public class ReservaService {
     }
 
     public List<Reserva> obtenerTodasLasReservas(){
-        return reservaRepository.findReservas(EstadoReserva.CONFIRMADA);
+        return reservaRepository.findReservas(EstadoReserva.CONFIRMADA, EstadoReserva.PENDIENTE);
     }
 }

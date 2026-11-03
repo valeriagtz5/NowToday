@@ -21,6 +21,7 @@ import com.example.NowToday.model.Reserva;
 import com.example.NowToday.model.Servicio;
 import com.example.NowToday.service.ReservaService;
 import com.example.NowToday.service.ServicioService;
+import com.example.NowToday.service.UsuarioService;
 
 @Controller 
 public class ReservaController {
@@ -33,6 +34,12 @@ public class ReservaController {
     */
     @Autowired 
     private ServicioService servicioService;
+
+    /*
+        está aquí porque ocupo saber el usuario loggeado
+    */
+    @Autowired 
+    private UsuarioService usuarioService;
 
     /*
         Los primeros tres métodos son desde el lado del usuario.
@@ -76,8 +83,7 @@ public class ReservaController {
 
     @GetMapping("/reservaciones-usuario")
     public String mostrarReservacionesUsuario(Model model){
-        // falta que se guarde la sesión
-        Long idUsuarioLogueado = 1L;
+        Long idUsuarioLogueado = usuarioService.obtenerUsuarioLogueado().getId();
         List<Reserva> reservasUsuario = reservaService.obtenerReservasUsuario(idUsuarioLogueado);
         model.addAttribute("reservas", reservasUsuario);
         return "reservaciones-usuario";

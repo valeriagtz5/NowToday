@@ -105,6 +105,13 @@
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<!-- Se ocupa esta dependencia para el manejar fechas con thymeleaf pero cuando se la pongo no se puede sincronizar el pom
+			así que si alguien puede probarlo muchos thenkius.
+		<dependency>
+    		<groupId>org.thymeleaf.extras</groupId>
+    		<artifactId>thymeleaf-extras-java8time</artifactId>
+		</dependency>
+		-->
 	</dependencies>
 
 	<build>

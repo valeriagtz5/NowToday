@@ -3,7 +3,7 @@
     <main class="reserva-container">
         <h1 th:text="${servicio.nombre}">Masaje Facial</h1>
         <section class="img-servicio">
-            <img th:src="@{${servicio.imagenUrl}}" alt="imagen-servicio">
+            <img th:src="@{/uploads/{img}(img=${servicio.urlImagen})}" th:alt="${servicio.nombre}">
         </section>
 
         <section class="detalles-servicio">
@@ -22,17 +22,15 @@
             <!-- 
                 es un 'if' porque no necesariamente todos los servicios tendrán beneficios, podrían tener daños.
                 on a side note, falta ponerle atributo de beneficios al modelo de servicio, lol.
-             -->
             <div class="beneficios" th:if="${servicio.beneficios != null}">
                 <h3>Beneficios</h3>
                 <ul>
                     <li th:each="beneficio : ${servicio.beneficios}" th:text="{$beneficio}">beneficio...</li>
                 </ul>
-                <!--
                     tmb se ocupa la foto esa de los beneficios, justo como lo habíamos planteado en el figma
-                -->
-                <img th:src="@{${servicio.imagenBeneficio}}" alt="imagen-beneficio">
+                <img th:src="@{/uploads/{img}(img=${servicio.urlImagen})}" th:alt="${servicio.nombre}">
             </div>
+            -->
         </section>
 
         <!-- falta ver q onda con el calendario -->
@@ -72,12 +70,13 @@
                     <div class="resumen-servicio">
                         <h3>Servicio</h3>
                         <p th:text="${servicio.nombre}">Masaje Facial</p>
-                        <p th:text="${temporals.format(reserva.fechaHora, 'dd/MMM h:mm a')}">fecha hora</p>
+                        <p th:if="${reserva != null and reserva.fechaHora != null}" th:text="${#temporals.format(reserva.fechaHora, 'dd/MMM h:mm a')}">fecha hora</p>
                     </div>
 
                     <form th:action="@{/reservar-usuario}" th:object="${reserva}" method="post">
                         <input type="hidden" th:field="*{servicio.id}" />
                         <input type="hidden" th:field="*{fechaHora}" />
+                        <!-- está mal xq debería sacar el ID del usuario loggeado, which i'll do later~ -->
                         <input type="hidden" name="usuario.id" value="1" />
                         <button type="submit" class="btn-confirmar-reserva">Reservar</button>
                     </form>

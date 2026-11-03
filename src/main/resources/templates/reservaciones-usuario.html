@@ -21,7 +21,7 @@
         <section class="contenedor-reservaciones">
             <article class="card-reservacion" th:each="r : ${reservas}">
                 <div class="card-reservacion-img">
-                    <img th:src="@{${r.servicio.imagenUrl}}" alt="Masaje Facial">
+                    <img th:src="@{/uploads/{img}(img=${servicio.urlImagen})}" th:alt="${servicio.nombre}">
                 </div>
 
                 <div class="card-reservacion-info">
@@ -29,7 +29,7 @@
 
                     <div class="info-fila">
                         <span class="label">Fecha y hora:</span>
-                        <span class="valor" th:text="${#tenporals.format(r.fechaHora, 'dd MMM - h:mm a')}">30 Sep - 9:30 a.m.</span>
+                        <span class="valor" th:text="${#temporals.format(r.fechaHora, 'dd MMM - h:mm a')}">30 Sep - 9:30 a.m.</span>
                     </div>
 
                     <div class="info-fila">
