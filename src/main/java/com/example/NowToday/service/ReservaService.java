@@ -105,7 +105,7 @@ public class ReservaService {
         LocalDateTime inicioDia = inicio.toLocalDate().atStartOfDay();
         LocalDateTime finDia = inicio.toLocalDate().atTime(LocalTime.MAX);
 
-        List<Reserva> reservasExistentes = reservaRepository.findReservasDelDia(servicio.getId(), inicioDia, finDia);
+        List<Reserva> reservasExistentes = reservaRepository.findReservasDelDia(servicio.getId(), inicioDia, finDia, EstadoReserva.CANCELADA);
 
         for(Reserva r : reservasExistentes){
             LocalDateTime inicioReserva = r.getFechaHora();
@@ -116,5 +116,9 @@ public class ReservaService {
             }
         }
         return false;
+    }
+
+    public List<Reserva> obtenerTodasLasReservas(){
+        return reservaRepository.findReservas(EstadoReserva.CONFIRMADA);
     }
 }

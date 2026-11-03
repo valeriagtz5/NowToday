@@ -26,6 +26,9 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
     List<Reserva> findByEstado(EstadoReserva estado, Long id_usuario);
 
     
-    @Query("SELECT r FROM Reserva r WHERE r.servicio.id = :idServicio " + "AND r.estado != CANCELADA " + "AND r.fechaHora >= :inicioDia AND r.fechaHora <= :finDia")
-    List<Reserva> findReservasDelDia(@Param("idServicio") Long idServicio, @Param("inicioDia") LocalDateTime inicioDia, @Param("finDia") LocalDateTime finDia);
+    @Query("SELECT r FROM Reserva r WHERE r.servicio.id = :idServicio " + "AND r.estado != :estado " + "AND r.fechaHora >= :inicioDia AND r.fechaHora <= :finDia")
+    List<Reserva> findReservasDelDia(@Param("idServicio") Long idServicio, @Param("inicioDia") LocalDateTime inicioDia, @Param("finDia") LocalDateTime finDia, @Param("estado") EstadoReserva estado);
+
+    @Query("SELECT r FROM Reserva r WHERE r.estado = :estado and r.fechaHora >= CURRENT_TIMESTAMP")
+    List<Reserva> findReservas(@Param("estado") EstadoReserva estado);
 }

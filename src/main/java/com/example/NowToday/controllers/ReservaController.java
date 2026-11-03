@@ -7,6 +7,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.example.NowToday.model.Reserva;
 import com.example.NowToday.model.Servicio;
@@ -46,8 +48,10 @@ public class ReservaController {
             fecha = LocalDate.now();
         }
 
-        // debe haber un método que me dé un servicio según su ID
         Servicio servicio = servicioService.obtenerPorId(idServicio);
+        if(servicio == null){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Servicio no encontrado");
+        }
         List<LocalTime> disponibles = reservaService.calcularHorariosDisponibles(idServicio, fecha);
 
         Reserva reserva = new Reserva();
@@ -71,7 +75,11 @@ public class ReservaController {
     }
 
     @GetMapping("/reservaciones-usuario")
-    public String mostrarReservacionesUsuario(){
+    public String mostrarReservacionesUsuario(Model model){
+        // falta que se guarde la sesión
+        Long idUsuarioLogueado = 1L;
+        List<Reserva> reservasUsuario = reservaService.obtenerReservasUsuario(idUsuarioLogueado);
+        model.addAttribute("reservas", reservasUsuario);
         return "reservaciones-usuario";
     }
 
@@ -110,7 +118,6 @@ public class ReservaController {
         // hacer la nueva reserva ya con la fecha y hora que hayan seleccionado
         Reserva reserva = new Reserva();
         if(idServicio != null && hora != null){
-            // ocupo el método q te regrese un servicio por su ID
             reserva.setServicio(servicioService.obtenerPorId(idServicio));
             reserva.setFechaHora(LocalDateTime.of(fecha, hora));
         }
@@ -126,7 +133,9 @@ public class ReservaController {
     }
 
     @GetMapping("/reservaciones-agendadas")
-    public String mostarReservacionesAdmin(){
+    public String mostarReservacionesAdmin(Model model){
+        List<Reserva> reservasAgendadas = reservaService.obtenerTodasLasReservas();
+        model.addAttribute("reservas", reservasAgendadas);
         return "reservaciones-agendadas";
     }
 }
