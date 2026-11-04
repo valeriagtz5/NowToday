@@ -76,8 +76,6 @@
                     <form th:action="@{/reservar-usuario}" th:object="${reserva}" method="post">
                         <input type="hidden" th:field="*{servicio.id}" />
                         <input type="hidden" th:field="*{fechaHora}" />
-                        <!-- está mal xq debería sacar el ID del usuario loggeado, which i'll do later~ -->
-                        <input type="hidden" name="usuario.id" value="1" />
                         <button type="submit" class="btn-confirmar-reserva">Reservar</button>
                     </form>
                 </div>

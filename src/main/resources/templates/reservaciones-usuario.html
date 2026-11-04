@@ -21,11 +21,11 @@
         <section class="contenedor-reservaciones">
             <article class="card-reservacion" th:each="r : ${reservas}">
                 <div class="card-reservacion-img">
-                    <img th:src="@{/uploads/{img}(img=${servicio.urlImagen})}" th:alt="${servicio.nombre}">
+                    <img th:src="@{/uploads/{img}(img=${r.servicio.urlImagen})}" th:alt="${r.servicio.nombre}">
                 </div>
 
                 <div class="card-reservacion-info">
-                    <h3 th:text="{r.servicio.nombre}">Masaje Facial</h3>
+                    <h3 th:text="${r.servicio.nombre}">Masaje Facial</h3>
 
                     <div class="info-fila">
                         <span class="label">Fecha y hora:</span>
@@ -46,8 +46,12 @@
                 </div>
 
                 <div class="card-reservacion-acciones">
-                    <button type="button" class="btn-cancelar-reserva">Cancelar</button>
-                    <button type="button" class="btn-confirmar-reserva">Confirmar</button>
+                    <form th:if="${r.estado.name() != 'CANCELADA'}" th:action="@{/reservaciones-usuario/{id}/cancelar(id=${r.id})}" th:method="post" style="display:inline;">
+                        <button type="submit" class="btn-cancelar-reserva">Cancelar</button>
+                    </form>
+                    <form th:if="${r.estado.name() == 'PENDIENTE'}" th:action="@{/reservaciones-usuario/{id}/confirmar(id=${r.id})}" th:method="post" style="display:inline;">
+                        <button type="submit" class="btn-confirmar-reserva">Confirmar</button>
+                    </form>
                 </div>
             </article>
             <p th:if="${#lists.isEmpty(reservas)}">No existen reservaciones a futuro.</p>

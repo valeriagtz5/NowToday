@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.example.NowToday.model.EstadoReserva;
 import com.example.NowToday.model.Reserva;
 import com.example.NowToday.model.Servicio;
 import com.example.NowToday.service.ReservaService;
@@ -42,7 +43,7 @@ public class ReservaController {
     private UsuarioService usuarioService;
 
     /*
-        Los primeros tres métodos son desde el lado del usuario.
+        Los primeros cuatro métodos son desde el lado del usuario.
     */
     @GetMapping("/reservar-usuario/{idServicio}")
     public String mostrarReservarUsuario(
@@ -77,6 +78,7 @@ public class ReservaController {
 
     @PostMapping("/reservar-usuario")
     public String procesarReservarUsuario(@ModelAttribute Reserva reserva){
+        reserva.setUsuario(usuarioService.obtenerUsuarioLogueado());
         reservaService.registrarReserva(reserva);
         return "redirect:/reservaciones-usuario";
     }
@@ -87,6 +89,18 @@ public class ReservaController {
         List<Reserva> reservasUsuario = reservaService.obtenerReservasUsuario(idUsuarioLogueado);
         model.addAttribute("reservas", reservasUsuario);
         return "reservaciones-usuario";
+    }
+
+    @PostMapping("/reservaciones-usuario/{id}/confirmar")
+    public String procesarConfirmarReservaUsuario(@PathVariable("id") Long idReserva){
+        reservaService.confirmarReserva(EstadoReserva.CONFIRMADA, idReserva);
+        return "redirect:/reservaciones-usuario";
+    }
+
+    @PostMapping("/reservaciones-usuario/{id}/cancelar")
+    public String procesarCancelarReservaUsuario(@PathVariable("id") Long idReserva){
+        reservaService.cancelarReserva(idReserva);
+        return "redirect:/reservaciones-usuario";
     }
 
     /*
@@ -134,6 +148,7 @@ public class ReservaController {
 
     @PostMapping("/reservar-admin")
     public String procesarReservarAdmin(@ModelAttribute Reserva reserva){
+        reserva.setUsuario(usuarioService.obtenerUsuarioLogueado());
         reservaService.registrarReserva(reserva);
         return "redirect:/reservaciones-agendadas";
     }

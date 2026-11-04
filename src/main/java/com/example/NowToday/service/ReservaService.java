@@ -43,8 +43,8 @@ public class ReservaService {
         return reservaRepository.findByEstado(estado, id_usuario);
     }
 
-    public void cancelarReserva(Reserva reserva) {
-        reservaRepository.delete(reserva);
+    public void cancelarReserva(Long id) {
+        reservaRepository.deleteById(id);
     }
 
     public List<LocalTime> calcularHorariosDisponibles(Long idServicio, LocalDate fecha) {
@@ -120,5 +120,13 @@ public class ReservaService {
 
     public List<Reserva> obtenerTodasLasReservas(){
         return reservaRepository.findReservas(EstadoReserva.CONFIRMADA, EstadoReserva.PENDIENTE);
+    }
+
+    public Reserva obtenerPorId(Long id){
+        return reservaRepository.findById(id).orElse(null);
+    }
+
+    public void confirmarReserva(EstadoReserva estado, Long id){
+        reservaRepository.confirmarReserva(estado, id);
     }
 }
