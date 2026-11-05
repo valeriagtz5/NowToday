@@ -1,0 +1,59 @@
+<th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+
+    <title>NowToday - Bloqueos</title>
+
+    <main>
+        <h1>Bloqueos de <span th:text="${servicio.nombre}">Servicio</span></h1>
+
+        <p th:if="${param.bloqueoAgregado}">Bloqueo agregado.</p>
+        <p th:if="${param.bloqueoEliminado}">Bloqueo eliminado.</p>
+        <p th:if="${param.errorFechas}">La fecha de fin debe ser posterior a la de inicio.</p>
+
+        <h2>Bloqueos activos</h2>
+
+        <p th:if="${#lists.isEmpty(bloqueos)}">Este servicio no tiene bloqueos activos.</p>
+
+        <table th:unless="${#lists.isEmpty(bloqueos)}" border="1">
+            <thead>
+            <tr>
+                <th>Inicio</th>
+                <th>Fin</th>
+                <th>Motivo</th>
+                <th>Acción</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="b : ${bloqueos}">
+                <td th:text="${#temporals.format(b.fechaInicio, 'dd/MM/yyyy HH:mm')}">01/01/2026 09:00</td>
+                <td th:text="${#temporals.format(b.fechaFin, 'dd/MM/yyyy HH:mm')}">01/01/2026 18:00</td>
+                <td th:text="${b.motivo}">Motivo</td>
+                <td>
+                    <form th:action="@{/admin/servicios/{id}/bloqueos/{bloqueoId}/eliminar(id=${servicio.id}, bloqueoId=${b.id})}"
+                          method="post">
+                        <button type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <h2>Nuevo bloqueo</h2>
+
+        <form th:action="@{/admin/servicios/{id}/bloqueos(id=${servicio.id})}" method="post">
+            <label for="fechaInicio">Inicio</label>
+            <input type="datetime-local" id="fechaInicio" name="fechaInicio" required>
+            <br>
+            <label for="fechaFin">Fin</label>
+            <input type="datetime-local" id="fechaFin" name="fechaFin" required>
+            <br>
+            <label for="motivo">Motivo</label>
+            <input type="text" id="motivo" name="motivo" maxlength="255">
+            <br>
+            <button type="submit">Agregar bloqueo</button>
+        </form>
+
+        <br>
+        <a th:href="@{/catalogo}">Volver al catálogo</a>
+    </main>
+
+</th:block>
