@@ -4,6 +4,6 @@
 @import url(components.css);
 @import url(main.css);
 
-@import url(/static/styles/pages/auth.css);
-@import url(/static/styles/pages/inicio.css);
-@import url(/static/styles/pages/registrar-servicio.css);
+@import url('pages/auth.css');
+@import url('pages/inicio.css');
+@import url('pages/registrar-servicio.css');

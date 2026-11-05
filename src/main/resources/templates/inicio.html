@@ -9,7 +9,7 @@
                 <h1>Tu pausa te espera.</h1>
                 <p>En NowToday Spa, el descanso que te mereces está a tu alcance.</p>
                 <!--Esta 'a' vendría siendo un botón, pero ahorita solo me estoy ocupando de la estructura-->
-                <a href="catalogo-admin.html">Ver Catálogo</a>
+                <a th:href="@{/catalogo}">Ver Catálogo</a>
             </div>
             <div class="hero-imagen">
                 <img src="../static/imgs/entrada-spa.png" alt="Imagen principal del Spa">
@@ -19,7 +19,7 @@
         <section class="entrada-catalogo">
             <h2>Desconecta del estrés y regálate el descanso que mereces.</h2>
             <!--Este también vendría siendo un botón, pero después le agrego esas especificaciones :b-->
-            <a class="btn-principal" href="crear-servicio-admin.html">Crear Servicio</a>
+            <a class="btn-principal" th:href="@{/registrar-servicio}">Crear Servicio</a>
         </section>
 
         <section class="servicios-populares">

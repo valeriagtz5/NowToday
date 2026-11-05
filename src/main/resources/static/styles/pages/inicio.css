@@ -1,0 +1,115 @@
+/* ==========================================
+   PÁGINA DE INICIO
+   ========================================== */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 50px 0 30px;
+}
+
+.hero-content h1 {
+    font-size: 34px;
+    line-height: 1.2;
+    color: var(--heading);
+    margin-bottom: 16px;
+}
+
+.hero-content p {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.hero-content a,
+.btn-principal {
+    display: inline-block;
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    border: 1px solid var(--btn-border);
+    border-radius: 10px;
+    padding: 12px 40px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.hero-content a:hover,
+.btn-principal:hover {
+    background-color: var(--btn-hover);
+}
+
+.hero-imagen img {
+    display: block;
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.entrada-catalogo {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.entrada-catalogo h2 {
+    max-width: 600px;
+    margin: 0 auto 24px;
+    font-size: 22px;
+    color: var(--heading);
+}
+
+.servicios-populares {
+    text-align: center;
+    padding: 20px 0 10px;
+}
+
+.servicios-populares h2 {
+    font-size: 20px;
+    color: var(--heading);
+    margin-bottom: 24px;
+}
+
+.grid-servicio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card-servicio {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 2px 6px var(--shadow);
+}
+
+.card-servicio img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.card-servicio h3 {
+    font-size: 15px;
+    color: var(--heading);
+}
+
+.container .banner {
+    margin-top: 50px;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 30px;
+    }
+
+    .grid-servicio {
+        grid-template-columns: 1fr;
+    }
+}

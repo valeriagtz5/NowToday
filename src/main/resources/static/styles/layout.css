@@ -46,6 +46,33 @@ nav a:hover {
     border-bottom: 2px solid var(--accent);
 }
 
+.theme-toggle{
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 50;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--card-bg);
+    color: var(--heading);
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.theme-toggle:hover{
+    opacity: 0.8;
+}
+
+.theme-toggle svg{
+    width: 18px;
+    height: 18px;
+}
+
 /* ==========================================
    PIE DE PÁGINA (FOOTER)
    ========================================== */
@@ -148,12 +175,6 @@ footer {
 
     #menu-toggle:checked ~ .menu-button span:nth-child(3) {
         transform: rotate(-45deg) translate(5px, -7px);
-    }
-
-    /* Ajustes de Autenticación */
-    .auth-card {
-        padding: 30px 20px;
-        margin: 20px auto 40px auto;
     }
 
     /* Ajustes del Footer */

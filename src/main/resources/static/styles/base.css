@@ -29,33 +29,9 @@
     --btn-border: #b8bc23;
     --btn-hover: #d6db2f;
     --btn-text: #333333;
-}
 
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        color-scheme: dark;
-        --bg: #1e1e1e;
-        --text: #e8e8e8;
-        --heading: #ffffff;
-        --label: #ffffff;
-        --muted: #b5b5b5;
-        --border: #3a3a3a;
-        --header-border: #3a3a3a;
-        --footer-border: #333333;
-        --card-bg: #3b3b3b;
-        --input-bg: #ffffff;
-        --input-border: #ffffff;
-        --input-text: #222222;
-        --shadow: rgba(0, 0, 0, 0.6);
-
-        --banner-bg: #5b7bbf;
-        --banner-text: #ffffff;
-
-        --btn-bg: #5b7bbf;
-        --btn-border: #4a67a3;
-        --btn-hover: #6c8bd0;
-        --btn-text: #ffffff;
-    }
+    --save: #5b7bbf;
+    --danger: #c01212;
 }
 
 :root[data-theme="dark"] {

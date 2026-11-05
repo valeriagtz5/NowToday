@@ -1,0 +1,184 @@
+/* ==========================================
+   REGISTRAR / EDITAR SERVICIO
+   ========================================== */
+
+.pagina-servicio > h1 {
+    margin-bottom: 12px;
+}
+
+.pagina-servicio > hr {
+    max-width: 280px;
+    margin-bottom: 40px;
+}
+
+.form-servicio {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.fila {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.fila-alta {
+    align-items: start;
+}
+
+.fila > label,
+.fila > .etiqueta {
+    font-weight: 700;
+    color: var(--label);
+}
+
+.form-servicio input[type="text"],
+.form-servicio input[type="number"],
+.form-servicio input[type="time"],
+.form-servicio select,
+.form-servicio textarea {
+    background-color: var(--card-bg);
+    color: var(--text);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.form-servicio input:focus,
+.form-servicio select:focus,
+.form-servicio textarea:focus {
+    border-color: var(--btn-border);
+}
+
+.fila > input[type="text"],
+.fila > textarea {
+    width: 100%;
+}
+
+.fila > input[type="number"] {
+    width: 100%;
+    max-width: 180px;
+}
+
+.fila > select {
+    width: 100%;
+    max-width: 280px;
+    cursor: pointer;
+}
+
+.form-servicio textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.subir-imagen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 30px 20px;
+    background-color: var(--card-bg);
+    border-radius: 8px;
+}
+
+.subir-imagen svg {
+    width: 56px;
+    height: 56px;
+    color: var(--heading);
+}
+
+.imagen-actual {
+    width: 140px;
+    border-radius: 8px;
+}
+
+.subir-imagen input[type="file"] {
+    max-width: 100%;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.subir-imagen input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 18px;
+    border: 1px solid var(--btn-border);
+    border-radius: 8px;
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dia {
+    position: relative;
+}
+
+.dia input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dia span {
+    display: inline-block;
+    min-width: 46px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: var(--card-bg);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.dia input:checked + span {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+}
+
+.dia input:focus-visible + span {
+    outline: 2px solid var(--btn-border);
+}
+
+.horas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.horas label {
+    font-weight: 700;
+    color: var(--label);
+}
+
+.acciones {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+    .fila {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .acciones {
+        gap: 15px;
+    }
+}
