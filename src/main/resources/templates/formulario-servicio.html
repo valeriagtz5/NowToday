@@ -13,6 +13,16 @@
             <label for="nombre">Nombre</label>
             <input type="text" id="nombre" th:field="*{nombre}">
             <br>
+            <label for=categoria>Categoría</label>
+            <select id="categoriaSelect" name="categoria" class="select-input">
+                <option th:each="c : ${categorias}" 
+                        th:value="${c}" 
+                        th:text="${c}"
+                        th:selected="${c == categoriaSeleccionada}">
+                    categoria
+                </option>
+            </select>
+            <br>
             <label for="descripcion">Descripción</label>
             <textarea id="descripcion" th:field="*{descripcion}"></textarea>
             <br>

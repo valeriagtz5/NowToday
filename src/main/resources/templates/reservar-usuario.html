@@ -36,13 +36,10 @@
         <!-- falta ver q onda con el calendario -->
         <section class="calendario-agendar">
             <div class="agendar-calendario-card">
-                <div class="calendario-widget">
-                    <form th:action="@{/reservar-usuario/{id}(id=${servicio.id})}" method="get">
-                        <label for="fecha">Seleccionar fecha:</label>
-                        <input type="date" id="fecha" name="fecha" th:value="${fechaSeleccionada}"
-                            onchange="this.form.submit()" />
-                    </form>
-                </div>
+                <form th:action="@{/reservar-admin}" method="get" class="calendario-widget">
+                    <input type="hidden" name="servicioId" th:value="${servicioIdSeleccionado}" />
+                    <input type="date" name="fecha" th:value="${fechaSeleccionada}" onchange="this.form.submit()" />
+                </form>
 
                 <div class="citas-disponibles-widget">
                     <h3 class="citas-titulo">Citas disponibles</h3>

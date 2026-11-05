@@ -58,5 +58,19 @@ public class UsuarioService implements IUsuarioService {
 
         return null;
     }
+ 
+    public Usuario findByEmail(String correo){
+        return usuarioRepository.findByEmail(correo).orElse(null);
+    }
+
+    /*
+        este método es porque cuando el administrador está haciendo la reserva por el cliente, para que se almacenen con los datos que el
+        cliente proporcionó.
+    */
+    public Usuario registrarUsuarioDesdeAdministracion(Usuario usuario){
+        usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
+        usuario.setRol(Rol.CLIENTE);
+        return usuarioRepository.save(usuario);
+    }
 
 }

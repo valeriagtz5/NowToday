@@ -30,8 +30,9 @@
              <h3 th:text="${s.nombre}">Nombre</h3>
              <p th:text="'$' + ${#numbers.formatDecimal(s.costo, 1, 'COMMA', 2, 'POINT')}">$0.00</p>
              <p th:text="${s.duracionMinutos} + ' min.'">45 min.</p>
-             <a th:href="@{/admin/servicios/{id}/editar(id=${s.id})}">Editar</a>
-             <a th:href="@{/admin/servicios/{id}/bloqueos(id=${s.id})}">Bloqueos</a>
+             <a th:if="${session.usuario_id != null and session.usuario_rol.name() == 'CLIENTE'}" th:href="@{/reservar-usuario/{id}(id=${s.id})}">Consultar</a>
+             <a th:if="${session.usuario_id != null and session.usuario_rol.name() == 'ADMINISTRADOR'}" th:href="@{/admin/servicios/{id}/editar(id=${s.id})}">Editar</a>
+             <a th:if="${session.usuario_id != null and session.usuario_rol.name() == 'ADMINISTRADOR'}" th:href="@{/admin/servicios/{id}/bloqueos(id=${s.id})}">Bloqueos</a>
          </div>
      </article>
 

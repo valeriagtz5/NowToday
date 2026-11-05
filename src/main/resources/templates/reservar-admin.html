@@ -6,65 +6,82 @@
             <h1 class="agenda-titulo">Agendar</h1>
             <hr class="agenda-divider">
 
-            <form class="agendar-form" th:action="@{/reservar-admin}" th:object="${reserva}" method="post">
-                <input type="hidden" th:field="*{servicio.id}" th:value="${idServicio}" />
-                <input type="hidden" th:field="*{fechaHora}" />
-                <div class="agendar-seccion-superior">
+            <input type="hidden" name="servicioIdSeleccionado" th:value="${idServicio}"/>
+            <div class="agendar-seccion-superior">
 
-                    <div class="agendar-filtros">
-                        <div class="control-grupo-inline">
-                            <label for="servicioSelect">Servicio</label>
-                            <select id="servicioSelect" name="servicioId" class="select-input"
-                                onchange="location.href='?servicioId=' + this.value + '&fecha=[[${fechaSeleccionada}]]';">
-                                <option th:each="serv : ${servicios}" th:value="${serv.id}" th:text="${serv.nombre}"
-                                    th:selected="${serv.id == servicioIdSeleccionado}">
+                <div class="agendar-filtros">
+                    <div class="control-grupo-inline">
+                        <label>Servicio</label>
+                        <span class="servicio-nombre" th:text="${servicio != null ? servicio.nombre : 'No Seleccionado'}">Nombre del servicio</span>
+                        <!--
+                            <form th:action="@{/reservar-admin}" method="get" class="control-grupo-inline">
+                                <label for="servicioSelect">Servicio</label>
+                                <input type="hidden" name="fecha" th:value="${fechaSeleccionada}"/>
+                                <select id="servicioSelect" name="servicioId" class="select-input"
+                                    onchange="this.form.submit()">
+                                    <option th:each="serv : ${servicios}" 
+                                        th:value="${serv.id}" 
+                                        th:text="${serv.nombre}"
+                                        th:selected="${serv.id == servicioIdSeleccionado}">
                                     servicio
-                                </option>
-                            </select>
-                        </div>
+                                    </option>
+                                </select>
+                            </form>
+                        -->
                     </div>
-
-                    <div class="agendar-calendario-card">
-
-                        <div class="calendario-widget">
-                            <input type="date" name="fecha" th:value="${fechaSeleccionada}"
-                                onchange="location.href='?servicioId=[[${servicioIdSeleccionado}]]&fecha=' + this.value;"/>
-                        </div>
-
-                        <div class="citas-disponibles-widget">
-                            <h3 class="citas-titulo">Citas disponibles</h3>
-                            <p class="citas-fecha" th:text="${#temporals.format(fechaSeleccionada, 'dd MMM')}">fecha seleccionada
-                            </p>
-
-                            <div class="citas-horas">
-                                <a th:each="bloqueHora : ${horariosDisponibles}"
-                                    th:href="@{/reservar-admin(servicioId=${servicioIdSeleccionado}, fecha=${fechaSeleccionada}, hora=${bloqueHora})}"
-                                    class="btn-hora"
-                                    th:classappend="${bloqueHora == horaSeleccionada} ? 'seleccionado' : ''"
-                                    th:text="${#temporals.format(bloqueHora, 'h:mm a')}">
-                                    hora
-                                </a>
-
-                                <p th:if="${#lists.isEmpty(horariosDisponibles)}">No hay citas disponibles para la fecha seleccionada.</p>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
 
+                <div class="agendar-calendario-card">
+
+                    <div class="calendario-widget">
+                        <form th:action="@{/reservar-admin}" method="get" class="calendario-widget">
+                            <input type="hidden" name="idServicio" th:value="${servicioIdSeleccionado}"/>
+                            <input type="date" name="fecha" th:value="${fechaSeleccionada}"
+                            onchange="this.form.submit()"/>
+                        </form>
+                    </div>
+
+                    <div class="citas-disponibles-widget">
+                        <h3 class="citas-titulo">Citas disponibles</h3>
+                        <p class="citas-fecha" th:text="${#temporals.format(fechaSeleccionada, 'dd MMM')}">fecha
+                            seleccionada
+                        </p>
+
+                        <div class="citas-horas">
+                            <a th:each="bloqueHora : ${horariosDisponibles}"
+                                th:href="@{/reservar-admin(idServicio=${servicioIdSeleccionado}, fecha=${fechaSeleccionada}, hora=${bloqueHora})}"
+                                class="btn-hora"
+                                th:classappend="${bloqueHora == horaSeleccionada} ? 'seleccionado' : ''"
+                                th:text="${#temporals.format(bloqueHora, 'h:mm a')}">
+                                hora
+                            </a>
+
+                            <p th:if="${#lists.isEmpty(horariosDisponibles)}">No hay citas disponibles para la fecha
+                                seleccionada.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <form class="agendar-form" th:action="@{/reservar-admin}" method="post">
+                <input type="hidden" name="idServicio" th:value="${servicioIdSeleccionado}" />
+                <input type="hidden" name="fecha" th:value="${fechaSeleccionada}" />
+                <input type="hidden" name="hora" th:value="${horaSeleccionada}" />
                 <div class="agendar-datos-cliente">
                     <div class="form-grupo-fila">
                         <label>Nombre del cliente</label>
-                        <input type="text" th:field="*{nombreCliente}" class="input-texto" required>
+                        <input type="text" name="nombreCliente" class="input-texto" required>
                         <label>Número de teléfono</label>
-                        <input type="tel" th:field="*{telCliente}" class="input-numero" required>
+                        <input type="tel" name="telCliente" class="input-numero" required>
                         <label>Correo</label>
-                        <input type="email" th:field="*{correoCliente}" class="input-email" required>
+                        <input type="email" name="correoCliente" class="input-email" required>
+                        <small>Si es la primera vez que el cliente registra el correo al sistema, infórmele que su
+                            <strong>contraseña temporal</strong> es <strong>'1234'</strong></small>
                         <label>Detalle</label>
-                        <input type="text" th:field="*{notas}" class="input-texto" required>
+                        <input type="text" name="notas" class="input-texto" required>
                     </div>
                 </div>
-
+            
                 <div class="agendar-acciones">
                     <button type="submit" class="btn-agendar" th:disabled="${horaSeleccionada == null}">Agendar</button>
                     <a th:href="@{/reservaciones-agendadas}" class="btn-cancelar">Cancelar</a>

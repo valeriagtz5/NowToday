@@ -1,6 +1,7 @@
 package com.example.NowToday.controllers;
 
 import com.example.NowToday.model.BloqueoHorario;
+import com.example.NowToday.model.CategoriaServicio;
 import com.example.NowToday.model.HorarioAtencion;
 import com.example.NowToday.model.Servicio;
 import com.example.NowToday.service.ServicioService;
@@ -25,9 +26,11 @@ public class ServicioController {
     private ServicioService servicioService;
 
     @GetMapping("/registrar-servicio")
-    public String mostrarRegistroServicio(Model model) {
+    public String mostrarRegistroServicio(Model model, @RequestParam(value="categoria", required=false) CategoriaServicio categoria) {
         model.addAttribute("servicio", new Servicio());
         model.addAttribute("diasSeleccionados", new HashSet<String>()); // HashSet almacena elementos sin duplicados
+        model.addAttribute("categorias", CategoriaServicio.values());
+        model.addAttribute("categoriaSeleccionada", categoria);
         return "formulario-servicio";
     }
 

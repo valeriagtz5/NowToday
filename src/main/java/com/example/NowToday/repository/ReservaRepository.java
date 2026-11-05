@@ -22,20 +22,32 @@ import java.util.List;
 public interface ReservaRepository extends JpaRepository<Reserva, Long> {
 
     // Obtiene todas las reservas de un usuario en específico (cliente)
+    @Query("SELECT r FROM Reserva r WHERE r.fechaHora >= CURRENT_TIMESTAMP and r.usuario.id = :usuarioId")
     List<Reserva> findByUsuarioId(Long usuarioId);
 
     // Obtiene reservas filtradas por su estado (PENDIENTE, CONFIRMADA, etc.)
     @Query("SELECT r FROM Reserva r WHERE LOWER(r.estado) LIKE LOWER(CONCAT('%', :estado, '%')) and r.usuario.id = :id_usuario")
     List<Reserva> findByEstado(EstadoReserva estado, Long id_usuario);
 
+    /*
+        esto sirve para que cuando se carguen los horarios para reservar, no ofrecer horarios ya apartados
+    */
     @Query("SELECT r FROM Reserva r WHERE r.servicio.id = :idServicio " + "AND r.estado != :estado " + "AND r.fechaHora >= :inicioDia AND r.fechaHora <= :finDia")
     List<Reserva> findReservasDelDia(@Param("idServicio") Long idServicio, @Param("inicioDia") LocalDateTime inicioDia, @Param("finDia") LocalDateTime finDia, @Param("estado") EstadoReserva estado);
 
-    @Query("SELECT r FROM Reserva r WHERE r.estado = :cancelada or r.estado = :pendiente and r.fechaHora >= CURRENT_TIMESTAMP")
-    List<Reserva> findReservas(@Param("estado1") EstadoReserva cancelada, @Param("estado2") EstadoReserva pendiente);
+    /*
+        esto es para que los admin consulten las reservas a futuro
+    */
+    @Query("SELECT r FROM Reserva r WHERE r.estado = :confirmada or r.estado = :pendiente and r.fechaHora >= CURRENT_TIMESTAMP")
+    List<Reserva> findReservas(@Param("confirmada") EstadoReserva confirmada, @Param("pendiente") EstadoReserva pendiente);
 
     @Modifying
     @Transactional 
-    @Query("UPDATE Reserva r SET r.estado =:estado where id = :id")
+    @Query("UPDATE Reserva r SET r.estado =:estado where id =:id and r.fechaHora <= CURRENT_TIMESTAMP")
     void confirmarReserva(@Param("estado") EstadoReserva estado, @Param("id") Long id);
+
+    @Modifying 
+    @Transactional 
+    @Query("UPDATE Reserva r SET r.estado=:estado where id=:id and r.fechaHora >= CURRENT_TIMESTAMP")
+    void cancelarReserva(@Param("estado") EstadoReserva estado, @Param("id") Long id);
 }

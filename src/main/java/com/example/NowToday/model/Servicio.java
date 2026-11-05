@@ -29,6 +29,9 @@ public class Servicio {
     @Column(nullable = false)
     private Double costo;
 
+    @Column(nullable = false)
+    private CategoriaServicio categoria;
+
     @Column
     private String urlImagen;
 

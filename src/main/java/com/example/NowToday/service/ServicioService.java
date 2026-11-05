@@ -1,5 +1,6 @@
 package com.example.NowToday.service;
 
+import com.example.NowToday.model.CategoriaServicio;
 import com.example.NowToday.model.HorarioAtencion;
 import com.example.NowToday.model.Servicio;
 import com.example.NowToday.repository.ServicioRepository;
@@ -130,6 +131,10 @@ public class ServicioService {
             servicio.getHorariosAtencion().add(horario);
         }
 
+    }
+
+    public List<Servicio> obtenerServiciosPorCategoria(CategoriaServicio categoria){
+        return servicioRepository.findByCategoria(categoria);
     }
 
 }

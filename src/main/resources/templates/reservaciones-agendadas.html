@@ -11,14 +11,29 @@
                 <div class="filtros-superiores">
                     <div class="control-grupo">
                         <label for="categoria">Categoría</label>
-                        <select id="categoria">
-                            <option>Terapia Corporal</option>
+                        <select id="categoria" class="select-input"
+                            onchange="location.href='?categoria=' + this.value;">
+                            <option value="">Categorías</option>
+                            <option th:each="c : ${categorias}" 
+                                    th:value="${c}" 
+                                    th:text="${c}"
+                                    th:selected="${c == categoriaSeleccionada}">
+                                Categoría
+                            </option>
                         </select>
                     </div>
+
                     <div class="control-grupo">
-                        <label for="nombre-servicio">Nombre servicio</label>
-                        <select id="nombre-servicio">
-                            <option>Masaje Sueco</option>
+                        <label for="nombre-servicio">Servicio</label>
+                        <select id="nombre-servicio" class="select-input"
+                            onchange="location.href='?categoria=' + document.getElementById('categoria').value + '&servicioId=' + this.value;">
+                            <option value="">Selecciona un servicio</option>
+                            <option th:each="s : ${servicios}" 
+                                    th:value="${s.id}" 
+                                    th:text="${s.nombre}"
+                                    th:selected="${s.id == servicioIdSeleccionado}">
+                                Servicio
+                            </option>
                         </select>
                     </div>
                 </div>
@@ -40,7 +55,10 @@
                         </svg>
                         <span th:text="${#temporals.format(#temporals.createNow(), 'dd/MM/yyyy')}">02/10/2026</span>
                     </div>
-                    <a th:href="@{/reservar-admin}"><button class="btn-reservar">Reservar</button></a>
+                    <a
+                        th:href="${servicioIdSeleccionado != null} ? @{/reservar-admin(idServicio=${servicioIdSeleccionado})} : @{/reservar-admin}">
+                        <button class="btn-reservar">Reservar</button>
+                    </a>
                 </div>
             </div>
 
@@ -54,7 +72,10 @@
                             th:text="${#temporals.format(r.fechaHora, 'h:mm a')} + ' a ' + ${#temporals.format(r.fechaHora.plusMinutes(r.servicio.duracionMinutos), 'h:mm a')}">
                             7:00 am a 9:00 am
                         </span>
-                        <span class="item-id" th:text="${r.telefonoCliente != null ? r.telefonoCliente :}">
+                        <span class="item-nombre"
+                            th:text="${r.usuario.nombre != null ? r.usuario.nombre: 'No Identificado'}"></span>
+                        <span class="item-telefono"
+                            th:text="${r.usuario.telefono != null ? r.usuario.telefono : 'N/A'}">
                             1234567890
                         </span>
                         <span class="item-estado" th:text="${r.estado}"></span>
