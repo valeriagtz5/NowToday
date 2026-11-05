@@ -3,7 +3,7 @@
     max-width: 1100px;
     padding: 0 20px 40px;
     font-size: 14px;
-    color: #333333;
+    color: var(--text);
 }
 
 .catalogo-divider {
@@ -15,9 +15,9 @@
     max-width: 560px;
     margin: 24px auto;
     padding: 10px 20px;
-    border: 1px solid #cdcc56;
+    border: 1px solid var(--catalog-accent-border);
     border-radius: 8px;
-    background: #e8e740;
+    background: var(--catalog-accent);
     text-align: center;
 }
 
@@ -25,7 +25,7 @@
 .catalogo-vacio {
     margin: 25px 0;
     text-align: center;
-    color: #777777;
+    color: var(--secondary-text);
 }
 
 .catalogo-categoria {
@@ -34,8 +34,8 @@
 
 .catalogo-categoria h2 {
     padding: 5px 15px;
-    background: #403e32;
-    color: #ffffff;
+    background: var(--category-bg);
+    color: var(--banner-text);
     font-size: 18px;
     font-weight: 500;
     text-align: center;
@@ -51,9 +51,9 @@
 
 .catalogo-main .tarjeta-servicio {
     padding: 14px;
-    border: 1px solid #e5e5e5;
+    border: 1px solid var(--soft-border);
     border-radius: 12px;
-    background: #f0f0f0;
+    background: var(--card-bg);
     text-align: center;
 }
 
@@ -73,7 +73,7 @@
 
 .catalogo-main .servicio-duracion {
     margin: 8px 0 12px;
-    color: #888888;
+    color: var(--subtle-text);
 }
 
 .catalogo-main .servicio-acciones a {
@@ -81,16 +81,16 @@
     max-width: 150px;
     margin: 7px auto 0;
     padding: 7px 12px;
-    border: 1px solid #299e92;
+    border: 1px solid var(--teal);
     border-radius: 8px;
-    background: #299e92;
-    color: #ffffff;
+    background: var(--teal);
+    color: var(--banner-text);
 }
 
 .catalogo-main .servicio-acciones .servicio-bloqueos {
-    border-color: #cccccc;
-    background: #ffffff;
-    color: #555555;
+    border-color: var(--secondary-border);
+    background: var(--bg);
+    color: var(--muted);
 }
 
 .catalogo-crear:hover,
