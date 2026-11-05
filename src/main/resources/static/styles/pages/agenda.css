@@ -1,0 +1,94 @@
+/* Filtros y tabla de la agenda. */
+.agenda-main {
+    max-width: 1100px;
+    padding: 0 20px 50px;
+    font-size: 14px;
+    color: #333333;
+}
+
+.agenda-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.agenda-filtros label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.agenda-filtros input,
+.agenda-filtros select {
+    width: 175px;
+    height: 38px;
+    padding: 7px 10px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #333333;
+    font-size: 14px;
+}
+
+.agenda-filtros button,
+.agenda-main .agenda-reservar {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid #bbbbbb;
+    border-radius: 4px;
+    background: #f3f3f3;
+    color: #333333;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.agenda-tabla-contenedor {
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+.agenda-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+.agenda-tabla caption {
+    margin-bottom: 10px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.agenda-tabla th,
+.agenda-tabla td {
+    padding: 10px;
+    border: 1px solid #dddddd;
+}
+
+.agenda-tabla th {
+    background: #f3f3f3;
+}
+
+.agenda-hora {
+    white-space: nowrap;
+}
+
+.agenda-tabla a {
+    color: #444444;
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .agenda-filtros div,
+    .agenda-filtros input,
+    .agenda-filtros select {
+        width: 100%;
+    }
+
+    .agenda-tabla {
+        min-width: 750px;
+    }
+}

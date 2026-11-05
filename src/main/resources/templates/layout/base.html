@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content)">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content)">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title th:replace="${title}">NowToday</title>
         <link rel="stylesheet" th:href="@{/styles/styles.css}">
-        <script th:src="@{/js/theme.js}"></script>
     </head>
     <body>
 
-        <!-- TODO Agregar direccion a todos lo links del header-->
         <header class="header">
 
             <div class="header-content">
@@ -47,17 +46,14 @@
                         <th:block th:if="${session.usuario_id != null and session.usuario_rol.name() == 'ADMINISTRADOR'}">
                             <li><a th:href="@{/reservaciones-agendadas}">Agenda</a></li>
                             <li><a th:href="@{/registrar-servicio}">Agregar Servicio</a></li>
-                            <li><a th:href="@{/}">Métricas</a></li>
+                            <li><a th:href="@{/metricas}">Métricas</a></li>
                         </th:block>
 
                         <th:block th:if="${session.usuario_id != null}">
                             <li><a th:href="@{/logout}">Cerrar Sesión</a></li>
                         </th:block>
 
-                        <li>
-                            <button type="button" id="theme-toggle" class="theme-toggle"
-                                    aria-label="Cambiar entre modo claro y oscuro" title="Cambiar tema">☀</button>
-                        </li>
+
                     </ul>
                 </nav>
 

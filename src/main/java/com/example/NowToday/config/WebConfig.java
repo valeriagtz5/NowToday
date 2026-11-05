@@ -34,7 +34,8 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addInterceptor(authInterceptor)
                 .addPathPatterns( // Protege todas las vistas del panel de administración
                         "/admin/**",
-                        "/registrar-servicio"
+                        "/registrar-servicio",
+                        "/metricas"
                 )
                 .excludePathPatterns(
                         "/",

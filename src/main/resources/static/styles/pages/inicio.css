@@ -1,115 +1,270 @@
-/* ==========================================
-   PÁGINA DE INICIO
-   ========================================== */
-
-.hero {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
+/* Estilos de la página de inicio. */
+body:has(.inicio-page) {
+    --accent: #e8e740;
+    --banner-bg: #403e32;
+    --heading: #403e32;
+}
+body:has(.inicio-page) .nav a[href="/inicio"] {
+    border-bottom-color: var(--accent);
+    font-weight: 700;
+}
+.inicio-page {
+    max-width: none;
+    padding: 0;
+    margin: 0 auto;
+}
+.inicio-page .hero {
+    position: relative;
+    min-height: 350px;
+    height: 35vw;
+    max-height: 530px;
+    display: flex;
     align-items: center;
-    padding: 50px 0 30px;
+    isolation: isolate;
+    overflow: hidden;
 }
-
-.hero-content h1 {
-    font-size: 34px;
-    line-height: 1.2;
-    color: var(--heading);
-    margin-bottom: 16px;
+.inicio-page .hero-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 56%;
+    z-index: -2;
 }
-
-.hero-content p {
-    font-size: 17px;
-    color: var(--muted);
-    margin-bottom: 24px;
+.inicio-page .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(26 24 17 / 43%), transparent 80%);
+    z-index: -1;
 }
-
-.hero-content a,
-.btn-principal {
-    display: inline-block;
-    background-color: var(--btn-bg);
-    color: var(--btn-text);
-    border: 1px solid var(--btn-border);
-    border-radius: 10px;
-    padding: 12px 40px;
-    font-size: 15px;
+.inicio-page .hero-content {
+    width: 76%;
+    margin: 0 auto;
+    color: #fff;
+}
+.inicio-page .hero h1 {
+    font-size: 30px;
     font-weight: 600;
-    transition: background-color 0.3s ease;
+    line-height: 1.2;
+    letter-spacing: .3px;
 }
-
-.hero-content a:hover,
-.btn-principal:hover {
-    background-color: var(--btn-hover);
+.inicio-page .hero p {
+    font-size: 22px;
+    line-height: 1.25;
+    letter-spacing: .3px;
+    margin-bottom: 26px;
 }
-
-.hero-imagen img {
+.inicio-page .hero-content a {
+    display: inline-block;
+    padding: 8px 22px;
+    background: #e4e3df;
+    color: #35342e;
+    font-size: 13px;
+    border-radius: 3px;
+}
+.inicio-page .hero-content a:hover {
+    background: #fff;
+}
+.inicio-page .entrada-catalogo {
+    padding: 44px 24px 0;
+    text-align: center;
+}
+.inicio-page .entrada-catalogo h2 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--heading);
+    margin: 0 auto 40px;
+}
+.inicio-page .entrada-catalogo h2::after {
+    content: "";
     display: block;
     width: 100%;
-    max-height: 380px;
-    object-fit: cover;
-    border-radius: 12px;
+    max-width: 650px;
+    margin: 18px auto 0;
+    border-top: 1px solid #d1d0cd;
 }
-
-.entrada-catalogo {
+.inicio-page .btn-principal {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    background: var(--accent);
+    border: 1px solid #c1c04c;
+    border-radius: 9px;
+    color: #37352c;
+    font-size: 15px;
+}
+.inicio-page .btn-principal:hover {
+    background: #d9d82d;
+}
+.inicio-page .servicios-populares {
+    padding: 60px 24px 0;
     text-align: center;
-    padding: 40px 0;
 }
-
-.entrada-catalogo h2 {
-    max-width: 600px;
-    margin: 0 auto 24px;
-    font-size: 22px;
-    color: var(--heading);
+.inicio-page .servicios-populares::before {
+    content: "";
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    border-top: 1px solid #d1d0cd;
+    margin: 0 auto 32px;
 }
-
-.servicios-populares {
-    text-align: center;
-    padding: 20px 0 10px;
+.inicio-page .servicios-populares h2 {
+    color: var(--label);
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 32px;
 }
-
-.servicios-populares h2 {
-    font-size: 20px;
-    color: var(--heading);
-    margin-bottom: 24px;
-}
-
-.grid-servicio {
+.inicio-page .grid-servicio {
+    max-width: 930px;
+    margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 64px;
 }
-
-.card-servicio {
-    background-color: var(--card-bg);
-    border-radius: 12px;
-    padding: 12px;
-    box-shadow: 0 2px 6px var(--shadow);
+.inicio-page .card-servicio {
+    background: var(--card-bg);
+    padding: 22px 18px 16px;
+    border-radius: 9px;
 }
-
-.card-servicio img {
-    display: block;
+.inicio-page .card-servicio img {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: auto;
+    aspect-ratio: 1.47;
+    display: block;
     object-fit: cover;
-    border-radius: 8px;
-    margin-bottom: 10px;
+    border-radius: 7px;
 }
-
-.card-servicio h3 {
-    font-size: 15px;
+.inicio-page .card-servicio h3 {
+    margin-top: 14px;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: .3px;
     color: var(--heading);
 }
-
-.container .banner {
-    margin-top: 50px;
+.inicio-page .card-servicio a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
-
-@media (max-width: 768px) {
-    .hero {
-        grid-template-columns: 1fr;
-        padding-top: 30px;
+.inicio-page .banner {
+    max-width: 980px;
+    width: calc(100% - 80px);
+    margin: 94px auto 0;
+    padding: 1px 16px;
+    font-size: 20px;
+    line-height: 1.6;
+    font-weight: 400;
+    letter-spacing: .4px;
+}
+body:has(.inicio-page) footer {
+    max-width: 760px;
+    border: 0;
+    padding: 36px 0 80px;
+    gap: 80px;
+    justify-content: center;
+}
+body:has(.inicio-page) .logo-pie a {
+    font-size: 56px;
+    font-weight: 300;
+    letter-spacing: -3px;
+    white-space: nowrap;
+}
+body:has(.inicio-page) .logo-pie span {
+    margin-left: 0;
+    padding: 0 9px 4px;
+    font-weight: 300;
+}
+body:has(.inicio-page) .redes {
+    flex-direction: column;
+    gap: 8px;
+}
+body:has(.inicio-page) .redes h4 {
+    color: var(--heading);
+    font-size: 19px;
+    letter-spacing: .4px;
+}
+body:has(.inicio-page) .redes ul {
+    gap: 30px;
+}
+body:has(.inicio-page) .redes ul li a {
+    width: 40px;
+    height: 40px;
+    border-radius: 0;
+}
+body:has(.inicio-page) a:focus-visible, body:has(.inicio-page) .menu-button:focus-visible {
+    outline: 3px solid #9a9b18;
+    outline-offset: 5px;
+}
+@media (min-width: 1600px) {
+    .inicio-page .grid-servicio {
+        max-width: 1100px;
     }
-
-    .grid-servicio {
+    .inicio-page .banner {
+        max-width: 1200px;
+    }
+}
+@media (max-width: 768px) {
+    .inicio-page .hero {
+        min-height: 320px;
+        height: 56vw;
+    }
+    .inicio-page .hero-content {
+        width: 82%;
+    }
+    .inicio-page .hero h1 {
+        font-size: 23px;
+    }
+    .inicio-page .hero p {
+        font-size: 17px;
+        margin-top: 8px;
+    }
+    .inicio-page .entrada-catalogo h2 {
+        font-size: 20px;
+    }
+    .inicio-page .entrada-catalogo {
+        padding-top: 34px;
+    }
+    .inicio-page .entrada-catalogo h2 {
+        margin-bottom: 28px;
+    }
+    .inicio-page .servicios-populares {
+        padding-top: 40px;
+    }
+    .inicio-page .grid-servicio {
+        gap: 20px;
+    }
+    .inicio-page .card-servicio {
+        padding: 12px;
+    }
+    .inicio-page .card-servicio h3 {
+        font-size: 16px;
+    }
+    .inicio-page .banner {
+        margin-top: 50px;
+        width: calc(100% - 48px);
+        font-size: 17px;
+    }
+    body:has(.inicio-page) footer {
+        padding: 28px 24px 44px;
+        gap: 24px;
+    }
+    body:has(.inicio-page) .logo-pie a {
+        font-size: 46px;
+    }
+}
+@media (max-width: 520px) {
+    .inicio-page .grid-servicio {
         grid-template-columns: 1fr;
+        max-width: 320px;
+    }
+    .inicio-page .card-servicio {
+        padding: 18px;
+    }
+    .inicio-page .servicios-populares h2 {
+        font-size: 23px;
     }
 }

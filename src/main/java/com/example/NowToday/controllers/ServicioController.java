@@ -27,7 +27,9 @@ public class ServicioController {
 
     @GetMapping("/registrar-servicio")
     public String mostrarRegistroServicio(Model model, @RequestParam(value="categoria", required=false) CategoriaServicio categoria) {
-        model.addAttribute("servicio", new Servicio());
+        Servicio servicio = new Servicio();
+        servicio.setCategoria(categoria);
+        model.addAttribute("servicio", servicio);
         model.addAttribute("diasSeleccionados", new HashSet<String>()); // HashSet almacena elementos sin duplicados
         model.addAttribute("categorias", CategoriaServicio.values());
         model.addAttribute("categoriaSeleccionada", categoria);
@@ -62,6 +64,7 @@ public class ServicioController {
         }
 
         model.addAttribute("servicio", servicio);
+        model.addAttribute("categorias", CategoriaServicio.values());
         model.addAttribute("diasSeleccionados", dias);
 
         // Hay que pasar los datos del horario que esta en la lista, de momento solo guardamos uno.

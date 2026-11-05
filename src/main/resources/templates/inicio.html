@@ -1,41 +1,24 @@
 <th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
-
     <title>NowToday - Inicio</title>
-
-    <main class="container">
-
-        <section class="hero">
+    <main class="inicio-page">
+        <section class="hero" aria-labelledby="hero-title">
+            <img class="hero-background" th:src="@{/imgs/entrada-spa.jpg}" alt="Sala de spa con una camilla, toallas y velas" fetchpriority="high">
             <div class="hero-content">
-                <h1>Tu pausa te espera.</h1>
-                <p>En NowToday Spa, el descanso que te mereces está a tu alcance.</p>
-                <!--Esta 'a' vendría siendo un botón, pero ahorita solo me estoy ocupando de la estructura-->
-                <a th:href="@{/catalogo}">Ver Catálogo</a>
-            </div>
-            <div class="hero-imagen">
-                <img src="../static/imgs/entrada-spa.png" alt="Imagen principal del Spa">
+                <h1 id="hero-title">Tu pausa te espera.</h1>
+                <p>En NowToday Spa, el descanso<br>que te mereces está a tu alcance.</p>
+                <a th:href="@{/catalogo}">Explorar Servicios</a>
             </div>
         </section>
-
-        <section class="entrada-catalogo">
-            <h2>Desconecta del estrés y regálate el descanso que mereces.</h2>
-            <!--Este también vendría siendo un botón, pero después le agrego esas especificaciones :b-->
-            <a class="btn-principal" th:href="@{/registrar-servicio}">Crear Servicio</a>
+        <section class="entrada-catalogo" aria-labelledby="catalogo-title">
+            <h2 id="catalogo-title">Desconecta del estrés y regálate el descanso que mereces</h2>
+            <a class="btn-principal" th:href="@{/catalogo}">Ver Catálogo Completo</a>
         </section>
-
-        <section class="servicios-populares">
-            <!--
-                Aquí yo creo que sería una lista y se itera, la lista se obtendría de un método que regresará los tres servicios
-                más populares.
-            -->
-            <h2>Servicios Populares</h2>
-            <div th:replace="~{fragments :: grid-servicio}">
-            </div>
+        <section class="servicios-populares" aria-labelledby="populares-title">
+            <h2 id="populares-title">Servicios populares</h2>
+            <div th:replace="~{fragments :: grid-servicio}"></div>
         </section>
-
-        <section class="banner">
+        <section class="banner" aria-label="Reserva tu cita">
             <p>Agenda tu cita hoy.</p>
         </section>
-
     </main>
-
 </th:block>

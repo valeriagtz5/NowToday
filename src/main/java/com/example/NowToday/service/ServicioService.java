@@ -53,6 +53,7 @@ public class ServicioService {
         // Actualizamos los datos del servicio
         servicio.setNombre(datos.getNombre());
         servicio.setDescripcion(datos.getDescripcion());
+        servicio.setCategoria(datos.getCategoria());
         servicio.setCosto(datos.getCosto());
         servicio.setDuracionMinutos(datos.getDuracionMinutos());
 
