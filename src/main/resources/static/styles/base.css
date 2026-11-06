@@ -32,6 +32,8 @@
 
     --save: #5b7bbf;
     --danger: #c01212;
+
+    --action: #26a599
 }
 
 :root[data-theme="dark"] {

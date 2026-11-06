@@ -1,0 +1,67 @@
+/* ==========================================
+   CATÁLOGO (tarjetas de servicios)
+   ========================================== */
+
+.categoria-servicio {
+    margin-bottom: 40px;
+}
+
+.categoria-servicio > p {
+    text-align: center;
+    color: var(--muted);
+}
+
+.grid-consulta-servicio {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.tarjeta-servicio {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    box-shadow: 0 2px 6px var(--shadow);
+}
+
+.card-img img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.tarjeta-contenido {
+    padding-top: 12px;
+}
+
+.tarjeta-contenido h3 {
+    font-size: 17px;
+    color: var(--heading);
+    margin-bottom: 4px;
+}
+
+.tarjeta-contenido p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.tarjeta-contenido h3 + p {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.tarjeta-contenido a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 22px;
+    border: 1px solid var(--action);
+    border-radius: 8px;
+    background-color: var(--action);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+}
