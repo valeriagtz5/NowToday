@@ -79,7 +79,34 @@
 .form-servicio .dias {
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 8px;
+}
+
+.dia input{
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dia span{
+    display: inline-block;
+    min-width: 46px;
+    padding: 8px 12px;
+    background: #eeeeee;
+    color: #333333;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.dia input:checked + span{
+    background: #4f7ecf;
+    color: #ffffff;
+}
+
+.dia input:focus-visible + span{
+    outline: 2px solid #222222;
 }
 
 .form-servicio .servicio-acciones {
