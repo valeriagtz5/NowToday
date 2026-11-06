@@ -1,20 +1,24 @@
 <th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
 
-    <title>NowToday - Crear Servicio</title>
+    <title th:text="${servicio.id == null ? 'NowToday - Registrar servicio' : 'NowToday - Editar servicio'}">NowToday - Servicio</title>
 
     <main class="pagina-servicio">
+
         <h1 th:text="${servicio.id == null} ? 'Registrar servicio' : 'Editar servicio'">Crear servicio</h1>
         <hr>
+
         <!-- El método post será dirigido a un lugar diferente dependiendo si va a editar un servicio-->
-        <form class="form-servicio" th:action="${servicio.id == null} ? @{/registrar-servicio} : @{/admin/servicios/{id}/editar(id=${servicio.id})}"
+        <form class="form-servicio"
+              th:action="${servicio.id == null} ? @{/registrar-servicio} : @{/admin/servicios/{id}/editar(id=${servicio.id})}"
               th:object="${servicio}" method="post" enctype="multipart/form-data">
+
             <div class="fila">
-                <label for="nombre">Nombre</label>
-                <input type="text" id="nombre" th:field="*{nombre}">
+                <label for="nombre">Nombre servicio:</label>
+                <input type="text" id="nombre" th:field="*{nombre}" required>
             </div>
 
             <div class="fila">
-                <label for=categoriaSelect>Categoría</label>
+                <label for="categoriaSelect">Categoría:</label>
                 <select id="categoriaSelect" name="categoria" class="select-input">
                     <option th:each="c : ${categorias}"
                             th:value="${c}"
@@ -26,25 +30,37 @@
             </div>
 
             <div class="fila fila-alta">
-                <label for="descripcion">Descripción</label>
+                <label for="descripcion">Descripción:</label>
                 <textarea id="descripcion" th:field="*{descripcion}"></textarea>
             </div>
 
             <div class="fila">
-                <label for="costo">Costo</label>
-                <input type="number" id="costo" step="0.01" min="0" th:field="*{costo}" required>
+                <label for="duracion">Duración (minutos):</label>
+                <input type="number" id="duracion" min="1" th:field="*{duracionMinutos}" required>
             </div>
 
             <div class="fila">
-                <label for="duracion">Duración (minutos)</label>
-                <input type="number" id="duracion" th:field="*{duracionMinutos}">
+                <label for="costo">Costo:</label>
+                <input type="number" id="costo" step="0.01" min="0" th:field="*{costo}" required>
             </div>
 
             <div class="fila fila-alta">
-                <label for="imagen">Imagen</label>
+                <label for="imagen">Imagen a mostrar:</label>
                 <div class="subir-imagen">
-                    <img class="imagen-actual" th:if="${servicio.id != null}" th:src="@{/uploads/{img}(img=${servicio.urlImagen})}" alt="Imagen actual" width="120">
-                    <input type="file" id="imagen" name="imagen" accept="image/*">
+                    <img class="imagen-actual"
+                         th:if="${servicio.id != null and not #strings.isEmpty(servicio.urlImagen) and servicio.urlImagen != 'default.png'}"
+                         th:src="@{/uploads/{img}(img=${servicio.urlImagen})}" alt="Imagen actual">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+
+                    <input type="file" id="imagen" name="imagen" accept="image/*" aria-describedby="imagen-ayuda">
+                    <small id="imagen-ayuda"
+                           th:text="${servicio.id == null ? 'Puedes agregar una foto del servicio.' : 'Selecciona un archivo solo si quieres cambiar la imagen.'}"></small>
                 </div>
             </div>
 
@@ -54,31 +70,34 @@
                     <label class="dia"><input type="checkbox" name="dias" value="MONDAY"
                                               th:checked="${diasSeleccionados.contains('MONDAY')}"><span>Lu</span></label>
                     <label class="dia"><input type="checkbox" name="dias" value="TUESDAY"
-                                  th:checked="${diasSeleccionados.contains('TUESDAY')}"><span>Ma</span></label>
+                                              th:checked="${diasSeleccionados.contains('TUESDAY')}"><span>Ma</span></label>
                     <label class="dia"><input type="checkbox" name="dias" value="WEDNESDAY"
-                                  th:checked="${diasSeleccionados.contains('WEDNESDAY')}"><span>Mi</span></label>
+                                              th:checked="${diasSeleccionados.contains('WEDNESDAY')}"><span>Mi</span></label>
                     <label class="dia"><input type="checkbox" name="dias" value="THURSDAY"
-                                  th:checked="${diasSeleccionados.contains('THURSDAY')}"><span>Ju</span></label>
+                                              th:checked="${diasSeleccionados.contains('THURSDAY')}"><span>Ju</span></label>
                     <label class="dia"><input type="checkbox" name="dias" value="FRIDAY"
-                                  th:checked="${diasSeleccionados.contains('FRIDAY')}"><span>Vi</span></label>
+                                              th:checked="${diasSeleccionados.contains('FRIDAY')}"><span>Vi</span></label>
                     <label class="dia"><input type="checkbox" name="dias" value="SATURDAY"
-                                  th:checked="${diasSeleccionados.contains('SATURDAY')}"><span>Sa</span></label>
+                                              th:checked="${diasSeleccionados.contains('SATURDAY')}"><span>Sa</span></label>
                     <label class="dia"><input type="checkbox" name="dias" value="SUNDAY"
-                                  th:checked="${diasSeleccionados.contains('SUNDAY')}"><span>Do</span></label>
+                                              th:checked="${diasSeleccionados.contains('SUNDAY')}"><span>Do</span></label>
                 </div>
             </div>
 
             <div class="fila">
-                <label for="horaApertura">Hora inicio</label>
-                <input type="time" id="horaApertura" name="horaApertura" th:value="${horaApertura}">
-                <label for="horaCierre">Hora cierre</label>
-                <input type="time" id="horaCierre" name="horaCierre" th:value="${horaCierre}">
+                <span class="etiqueta">Horario:</span>
+                <div class="horas">
+                    <label for="horaApertura">De:</label>
+                    <input type="time" id="horaApertura" name="horaApertura" th:value="${horaApertura}">
+                    <label for="horaCierre">Hasta:</label>
+                    <input type="time" id="horaCierre" name="horaCierre" th:value="${horaCierre}">
+                </div>
             </div>
+
             <div class="acciones">
                 <button type="submit" class="btn-guardar">Guardar</button>
                 <a th:href="@{/catalogo}" class="btn-cancelar">Cancelar</a>
             </div>
         </form>
     </main>
-
 </th:block>

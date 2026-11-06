@@ -1,59 +1,66 @@
 <th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
-
     <title>NowToday - Bloqueos</title>
+    <main class="bloqueos-main">
+        <h1>Bloqueos de <span th:text="${servicio.nombre}"></span></h1>
+        <hr class="bloqueos-divider">
 
-    <main>
-        <h1>Bloqueos de <span th:text="${servicio.nombre}">Servicio</span></h1>
+        <div class="bloqueos-contenido">
+            <p class="bloqueos-aviso" role="status" th:if="${param.bloqueoAgregado}">Bloqueo agregado.</p>
+            <p class="bloqueos-aviso" role="status" th:if="${param.bloqueoEliminado}">Bloqueo eliminado.</p>
+            <p class="bloqueos-error" role="alert" th:if="${param.errorFechas}">La fecha de fin debe ser posterior a la de inicio.</p>
 
-        <p th:if="${param.bloqueoAgregado}">Bloqueo agregado.</p>
-        <p th:if="${param.bloqueoEliminado}">Bloqueo eliminado.</p>
-        <p th:if="${param.errorFechas}">La fecha de fin debe ser posterior a la de inicio.</p>
+            <section class="bloqueos-seccion" aria-labelledby="bloqueos-activos">
+                <h2 id="bloqueos-activos">Bloqueos activos</h2>
+                <p class="bloqueos-vacio" th:if="${#lists.isEmpty(bloqueos)}">Este servicio no tiene bloqueos activos.</p>
+                <div class="bloqueos-tabla-contenedor" th:unless="${#lists.isEmpty(bloqueos)}">
+                    <table class="bloqueos-tabla">
+                        <caption class="bloqueos-solo-lectores">Periodos bloqueados del servicio</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Inicio</th>
+                                <th scope="col">Fin</th>
+                                <th scope="col">Motivo</th>
+                                <th scope="col">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="b : ${bloqueos}">
+                                <td th:text="${#temporals.format(b.fechaInicio, 'dd/MM/yyyy HH:mm')}"></td>
+                                <td th:text="${#temporals.format(b.fechaFin, 'dd/MM/yyyy HH:mm')}"></td>
+                                <td th:text="${#strings.isEmpty(b.motivo) ? 'Sin motivo especificado' : b.motivo}"></td>
+                                <td>
+                                    <form th:action="@{/admin/servicios/{id}/bloqueos/{bloqueoId}/eliminar(id=${servicio.id}, bloqueoId=${b.id})}" method="post">
+                                        <button class="bloqueos-eliminar" type="submit">Eliminar</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
-        <h2>Bloqueos activos</h2>
-
-        <p th:if="${#lists.isEmpty(bloqueos)}">Este servicio no tiene bloqueos activos.</p>
-
-        <table th:unless="${#lists.isEmpty(bloqueos)}" border="1">
-            <thead>
-            <tr>
-                <th>Inicio</th>
-                <th>Fin</th>
-                <th>Motivo</th>
-                <th>Acción</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="b : ${bloqueos}">
-                <td th:text="${#temporals.format(b.fechaInicio, 'dd/MM/yyyy HH:mm')}">01/01/2026 09:00</td>
-                <td th:text="${#temporals.format(b.fechaFin, 'dd/MM/yyyy HH:mm')}">01/01/2026 18:00</td>
-                <td th:text="${b.motivo}">Motivo</td>
-                <td>
-                    <form th:action="@{/admin/servicios/{id}/bloqueos/{bloqueoId}/eliminar(id=${servicio.id}, bloqueoId=${b.id})}"
-                          method="post">
-                        <button type="submit">Eliminar</button>
-                    </form>
-                </td>
-            </tr>
-            </tbody>
-        </table>
-
-        <h2>Nuevo bloqueo</h2>
-
-        <form th:action="@{/admin/servicios/{id}/bloqueos(id=${servicio.id})}" method="post">
-            <label for="fechaInicio">Inicio</label>
-            <input type="datetime-local" id="fechaInicio" name="fechaInicio" required>
-            <br>
-            <label for="fechaFin">Fin</label>
-            <input type="datetime-local" id="fechaFin" name="fechaFin" required>
-            <br>
-            <label for="motivo">Motivo</label>
-            <input type="text" id="motivo" name="motivo" maxlength="255">
-            <br>
-            <button type="submit">Agregar bloqueo</button>
-        </form>
-
-        <br>
-        <a th:href="@{/catalogo}">Volver al catálogo</a>
+            <section class="bloqueos-seccion" aria-labelledby="nuevo-bloqueo">
+                <h2 id="nuevo-bloqueo">Nuevo bloqueo</h2>
+                <p class="bloqueos-ayuda">Selecciona el periodo en el que este servicio no estará disponible.</p>
+                <form class="bloqueos-formulario" th:action="@{/admin/servicios/{id}/bloqueos(id=${servicio.id})}" method="post">
+                    <div class="bloqueos-fila">
+                        <label for="fechaInicio">Fecha y hora de inicio</label>
+                        <input type="datetime-local" id="fechaInicio" name="fechaInicio" required>
+                    </div>
+                    <div class="bloqueos-fila">
+                        <label for="fechaFin">Fecha y hora de fin</label>
+                        <input type="datetime-local" id="fechaFin" name="fechaFin" required>
+                    </div>
+                    <div class="bloqueos-fila">
+                        <label for="motivo">Motivo <span class="bloqueos-opcional">(opcional)</span></label>
+                        <input type="text" id="motivo" name="motivo" maxlength="255">
+                    </div>
+                    <div class="bloqueos-acciones">
+                        <button class="bloqueos-agregar" type="submit">Agregar bloqueo</button>
+                        <a class="bloqueos-volver" th:href="@{/catalogo}">Volver al catálogo</a>
+                    </div>
+                </form>
+            </section>
+        </div>
     </main>
-
 </th:block>

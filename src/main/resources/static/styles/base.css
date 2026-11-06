@@ -34,6 +34,16 @@
     --danger: #c01212;
 
     --action: #26a599
+
+    /* Colores del catálogo. */
+    --catalog-accent: #e8e740;
+    --catalog-accent-border: #cdcc56;
+    --category-bg: #403e32;
+    --soft-border: #e5e5e5;
+    --secondary-border: #cccccc;
+    --secondary-text: #777777;
+    --subtle-text: #888888;
+    --teal: #299e92;
 }
 
 :root[data-theme="dark"] {

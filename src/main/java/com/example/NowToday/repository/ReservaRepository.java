@@ -21,6 +21,9 @@ import java.util.List;
 @Repository
 public interface ReservaRepository extends JpaRepository<Reserva, Long> {
 
+    // Reservas del periodo, incluyendo canceladas para el resumen de métricas.
+    List<Reserva> findByFechaHoraGreaterThanEqualAndFechaHoraLessThan(LocalDateTime desde, LocalDateTime hasta);
+
     // Obtiene todas las reservas de un usuario en específico (cliente)
     @Query("SELECT r FROM Reserva r WHERE r.fechaHora >= CURRENT_TIMESTAMP and r.usuario.id = :usuarioId")
     List<Reserva> findByUsuarioId(Long usuarioId);

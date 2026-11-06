@@ -1,0 +1,86 @@
+<th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+    <title>NowToday - Métricas</title>
+    <main class="metricas-main">
+        <h1>Métricas</h1>
+        <hr class="metricas-divider">
+
+        <form class="metricas-filtros" th:action="@{/metricas}" method="get">
+            <span class="metricas-rango">Rango de fechas</span>
+            <div class="metricas-campo">
+                <label for="desde">Desde</label>
+                <input type="date" id="desde" name="desde" th:value="${desde}" required>
+            </div>
+            <div class="metricas-campo">
+                <label for="hasta">Hasta</label>
+                <input type="date" id="hasta" name="hasta" th:value="${hasta}" required>
+            </div>
+            <button type="submit">Consultar</button>
+        </form>
+
+        <p class="metricas-error" role="alert" th:if="${error != null}" th:text="${error}"></p>
+
+        <th:block th:if="${metricas != null}">
+            <section class="metricas-resumen" aria-label="Resumen del periodo">
+                <article class="metrica-tarjeta">
+                    <h2>Ocupación total</h2>
+                    <p class="metrica-valor" th:if="${metricas.ocupacionTotal != null}"
+                       th:text="${#numbers.formatDecimal(metricas.ocupacionTotal, 1, 1)} + '%'"></p>
+                    <p class="metrica-sin-datos" th:if="${metricas.ocupacionTotal == null}">Sin datos</p>
+                    <p class="metrica-detalle" th:text="${'Reservas: ' + metricas.reservasTotal + ' / Turnos: ' + metricas.capacidadTotal}"></p>
+                </article>
+                <article class="metrica-tarjeta">
+                    <h2>Cancelaciones</h2>
+                    <p class="metrica-valor" th:if="${metricas.porcentajeCancelaciones != null}"
+                       th:text="${#numbers.formatDecimal(metricas.porcentajeCancelaciones, 1, 1)} + '%'"></p>
+                    <p class="metrica-sin-datos" th:if="${metricas.porcentajeCancelaciones == null}">Sin datos</p>
+                    <p class="metrica-detalle" th:text="'Canceladas: ' + ${metricas.canceladas}"></p>
+                </article>
+                <article class="metrica-tarjeta metrica-populares">
+                    <h2>Servicios populares</h2>
+                    <ol th:unless="${#lists.isEmpty(metricas.populares)}">
+                        <li th:each="s : ${metricas.populares}">
+                            <span th:text="${s.nombre}"></span>
+                            <small th:text="'Reservas: ' + ${s.reservado}"></small>
+                        </li>
+                    </ol>
+                    <p class="metrica-detalle metrica-lista-vacia" th:if="${#lists.isEmpty(metricas.populares)}">No hay reservas en este periodo.</p>
+                </article>
+            </section>
+
+            <section class="metricas-ocupacion" aria-labelledby="ocupacion-titulo">
+                <h2 id="ocupacion-titulo">Ocupación por servicio</h2>
+                <hr class="metricas-divider">
+                <div class="metricas-tabla-contenedor">
+                    <table class="metricas-tabla">
+                        <caption class="metricas-solo-lectores">Capacidad y reservaciones de cada servicio en el periodo seleccionado</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Servicio</th>
+                                <th scope="col">Capacidad</th>
+                                <th scope="col">Reservado</th>
+                                <th scope="col">Ocupación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="s : ${metricas.servicios}">
+                                <th scope="row" th:text="${s.nombre}"></th>
+                                <td th:text="${s.capacidad}"></td>
+                                <td th:text="${s.reservado}"></td>
+                                <td>
+                                    <span class="metricas-porcentaje" th:if="${s.ocupacion != null}"
+                                          th:text="${#numbers.formatDecimal(s.ocupacion, 1, 1)} + '%'"></span>
+                                    <span class="metricas-sin-horario" th:if="${s.ocupacion == null}">Sin horario</span>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(metricas.servicios)}">
+                                <td class="metricas-vacio" colspan="4">Aún no hay servicios registrados.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="metricas-nota">La capacidad cuenta los turnos de los horarios configurados y descuenta los bloqueos. Las reservas canceladas no ocupan turnos.</p>
+                <p class="metricas-nota">Las cancelaciones se calculan sobre las reservas guardadas del periodo. Las reservas eliminadas no se incluyen.</p>
+            </section>
+        </th:block>
+    </main>
+</th:block>

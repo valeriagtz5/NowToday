@@ -1,8 +1,11 @@
 package com.example.NowToday.controllers;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -110,43 +113,47 @@ public class ReservaController {
     */
     @GetMapping("/reservar-admin")
     public String mostrarReservarAdmin(
-                                       @RequestParam(value="idServicio", required=false) Long idServicio, 
-                                       @RequestParam(required=false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fecha,
-                                       @RequestParam(required=false) @DateTimeFormat(iso=DateTimeFormat.ISO.TIME) LocalTime hora, 
-                                       Model model){
+            @RequestParam(value="idServicio", required=false) Long idServicio,
+            @RequestParam(required=false) CategoriaServicio categoria,
+            @RequestParam(required=false) @DateTimeFormat(iso=DateTimeFormat.ISO.DATE) LocalDate fecha,
+            @RequestParam(required=false) @DateTimeFormat(iso=DateTimeFormat.ISO.TIME) LocalTime hora,
+            Model model) {
 
-        // cargar lista de servicios (se requiere ese método en servicios)
-        List<Servicio> servicios = servicioService.obtenerTodos();
-        model.addAttribute("servicios", servicios);                               
-
-        // si no dan fecha, poner la actual
-        if(fecha == null){
+        if (fecha == null) {
             fecha = LocalDate.now();
         }
-        model.addAttribute("fechaSeleccionada", fecha);
 
-        // poner un servicio como 'default'
-        if(idServicio == null && !servicios.isEmpty()){
-            idServicio = servicios.get(0).getId();
+        List<Servicio> servicios = categoria == null
+                ? servicioService.obtenerTodos()
+                : servicioService.obtenerServiciosPorCategoria(categoria);
+        Servicio servicioSeleccionado = null;
+        for (Servicio servicio : servicios) {
+            if (servicio.getId().equals(idServicio)) {
+                servicioSeleccionado = servicio;
+                break;
+            }
         }
+        if (servicioSeleccionado == null && !servicios.isEmpty()) {
+            servicioSeleccionado = servicios.get(0);
+        }
+        idServicio = servicioSeleccionado == null ? null : servicioSeleccionado.getId();
+
+        List<LocalTime> horarios = new ArrayList<>();
+        if (idServicio != null) {
+            horarios = reservaService.calcularHorariosDisponibles(idServicio, fecha);
+        }
+        if (hora != null && !horarios.contains(hora)) {
+            hora = null;
+        }
+
+        model.addAttribute("categorias", CategoriaServicio.values());
+        model.addAttribute("categoriaSeleccionada", categoria);
+        model.addAttribute("servicios", servicios);
+        model.addAttribute("servicio", servicioSeleccionado);
         model.addAttribute("servicioIdSeleccionado", idServicio);
-
-        // calcular las horas disponibles
-        if(idServicio != null){
-            Servicio servicio = servicioService.obtenerPorId(idServicio);
-            model.addAttribute("servicio", servicio);
-            List<LocalTime> horarios = reservaService.calcularHorariosDisponibles(idServicio, fecha);
-            model.addAttribute("horariosDisponibles", horarios);
-        }
-
-        // hacer la nueva reserva ya con la fecha y hora que hayan seleccionado
-        Reserva reserva = new Reserva();
-        if(idServicio != null && hora != null){
-            reserva.setServicio(servicioService.obtenerPorId(idServicio));
-            reserva.setFechaHora(LocalDateTime.of(fecha, hora));
-        }
-        model.addAttribute("reserva", reserva);
+        model.addAttribute("fechaSeleccionada", fecha);
         model.addAttribute("horaSeleccionada", hora);
+        model.addAttribute("horariosDisponibles", horarios);
         return "reservar-admin";
     }
 
@@ -186,7 +193,20 @@ public class ReservaController {
     }
 
     @GetMapping("/reservaciones-agendadas")
-    public String mostarReservacionesAdmin(@RequestParam(value="categoria", required = false) CategoriaServicio categoria, @RequestParam(value="servicioId", required = false) Long servicioId, Model model){
+    public String mostarReservacionesAdmin(
+            @RequestParam(value="categoria", required = false) CategoriaServicio categoria,
+            @RequestParam(value="servicioId", required = false) Long servicioId,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fecha,
+            @RequestParam(defaultValue = "dia") String vista,
+            Model model){
+        if (fecha == null) {
+            fecha = LocalDate.now();
+        }
+        if (!"semana".equals(vista)) {
+            vista = "dia";
+        }
+        model.addAttribute("fechaSeleccionada", fecha);
+        model.addAttribute("vistaSeleccionada", vista);
         model.addAttribute("categorias", CategoriaServicio.values());
         model.addAttribute("categoriaSeleccionada", categoria);
 
@@ -197,10 +217,41 @@ public class ReservaController {
             servicios = servicioService.obtenerActivos();
         }
 
+        // Si cambia la categoría, se descarta un servicio que ya no pertenece a ella.
+        boolean servicioEnLista = false;
+        for (Servicio servicio : servicios) {
+            if (servicio.getId().equals(servicioId)) {
+                servicioEnLista = true;
+                break;
+            }
+        }
+        if (!servicioEnLista) {
+            servicioId = null;
+        }
         model.addAttribute("servicios", servicios);
         model.addAttribute("servicioIdSeleccionado", servicioId);
-        
-        List<Reserva> reservasAgendadas = reservaService.obtenerTodasLasReservas();
+
+        LocalDate inicio = fecha;
+        LocalDate fin = fecha.plusDays(1);
+        if ("semana".equals(vista)) {
+            inicio = fecha.with(DayOfWeek.MONDAY);
+            fin = inicio.plusWeeks(1);
+        }
+
+        List<Reserva> reservasAgendadas = new ArrayList<>();
+        for (Reserva reserva : reservaService.obtenerTodasLasReservas()) {
+            LocalDate dia = reserva.getFechaHora().toLocalDate();
+            boolean mismaCategoria = categoria == null || reserva.getServicio().getCategoria() == categoria;
+            boolean mismoServicio = servicioId == null || reserva.getServicio().getId().equals(servicioId);
+            boolean dentroDelPeriodo = !dia.isBefore(inicio) && dia.isBefore(fin);
+            if (mismaCategoria && mismoServicio && dentroDelPeriodo) {
+                reservasAgendadas.add(reserva);
+            }
+        }
+        reservasAgendadas.sort(Comparator
+                .comparing((Reserva reserva) -> reserva.getServicio().getNombre())
+                .thenComparing(reserva -> reserva.getServicio().getId())
+                .thenComparing(Reserva::getFechaHora));
         model.addAttribute("reservas", reservasAgendadas);
         
         return "reservaciones-agendadas";

@@ -4,18 +4,18 @@
 <div th:fragment="grid-servicio" class="grid-servicio">
 
     <article class="card-servicio">
-        <img th:src="@{/imgs/masaje-facial.png}" src="../static/imgs/masaje-facial.png" alt="Imagen de Masaje Facial">
-        <h3>Masaje Facial</h3>
+        <img th:src="@{/imgs/masaje-facial.jpg}" loading="lazy" width="306" height="210" alt="Imagen de Masaje Facial">
+        <h3><a th:href="@{/catalogo}">Masaje Facial</a></h3>
     </article>
 
     <article class="card-servicio">
-        <img th:src="@{/imgs/masaje-sueco.png}" src="../static/imgs/masaje-sueco.png" alt="Imagen de Masaje Sueco">
-        <h3>Masaje Sueco</h3>
+        <img th:src="@{/imgs/masaje-sueco.jpg}" loading="lazy" width="306" height="210" alt="Imagen de Masaje Sueco">
+        <h3><a th:href="@{/catalogo}">Masaje Sueco</a></h3>
     </article>
 
     <article class="card-servicio">
-        <img th:src="@{/imgs/agua-termal.png}" src="../static/imgs/agua-termal.png" alt="Imagen de Agua Termal">
-        <h3>Agua Termal</h3>
+        <img th:src="@{/imgs/agua-termal.jpg}" loading="lazy" width="306" height="210" alt="Imagen de Agua Termal">
+        <h3><a th:href="@{/catalogo}">Agua Termal</a></h3>
     </article>
 </div>
 
@@ -24,15 +24,24 @@
 
      <article class="tarjeta-servicio" th:each="s : ${servicios}">
          <div class="card-img">
-             <img th:src="@{/uploads/{img}(img=${s.urlImagen})}" th:alt="${s.nombre}">
+             <img th:if="${not #strings.isEmpty(s.urlImagen) and s.urlImagen != 'default.png'}"
+                  th:src="@{/uploads/{img}(img=${s.urlImagen})}" th:alt="${s.nombre}" loading="lazy">
+             <th:block th:if="${#strings.isEmpty(s.urlImagen) or s.urlImagen == 'default.png'}" th:switch="${s.categoria.name()}">
+                 <img th:case="'TERAPIA'" th:src="@{/imgs/masaje-sueco.jpg}" th:alt="${s.nombre}" loading="lazy">
+                 <img th:case="'TRATAMIENTOS'" th:src="@{/imgs/masaje-facial.jpg}" th:alt="${s.nombre}" loading="lazy">
+                 <img th:case="*" th:src="@{/imgs/agua-termal.jpg}" th:alt="${s.nombre}" loading="lazy">
+             </th:block>
          </div>
          <div class="tarjeta-contenido">
              <h3 th:text="${s.nombre}">Nombre</h3>
-             <p th:text="'$' + ${#numbers.formatDecimal(s.costo, 1, 'COMMA', 2, 'POINT')}">$0.00</p>
-             <p th:text="${s.duracionMinutos} + ' min.'">45 min.</p>
+             <p class="servicio-precio" th:text="'$' + ${#numbers.formatDecimal(s.costo, 1, 'COMMA', 2, 'POINT')}"></p>
+             <p class="servicio-duracion" th:text="${s.duracionMinutos} + ' min.'"></p>
+             <div class="servicio-acciones">
+             <a th:if="${session.usuario_id == null}" th:href="@{/login}">Reservar</a>
              <a th:if="${session.usuario_id != null and session.usuario_rol.name() == 'CLIENTE'}" th:href="@{/reservar-usuario/{id}(id=${s.id})}">Consultar</a>
              <a th:if="${session.usuario_id != null and session.usuario_rol.name() == 'ADMINISTRADOR'}" th:href="@{/admin/servicios/{id}/editar(id=${s.id})}">Editar</a>
-             <a th:if="${session.usuario_id != null and session.usuario_rol.name() == 'ADMINISTRADOR'}" th:href="@{/admin/servicios/{id}/bloqueos(id=${s.id})}">Bloqueos</a>
+             <a th:if="${session.usuario_id != null and session.usuario_rol.name() == 'ADMINISTRADOR'}" class="servicio-bloqueos" th:href="@{/admin/servicios/{id}/bloqueos(id=${s.id})}">Bloqueos</a>
+             </div>
          </div>
      </article>
 
