@@ -3,7 +3,6 @@ package com.example.NowToday.service;
 import com.example.NowToday.model.Usuario;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
 
 /**
  * Interfaz que define las operaciones de negocio relacionadas con los usuarios.

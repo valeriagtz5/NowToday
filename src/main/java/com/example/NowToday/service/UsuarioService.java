@@ -3,7 +3,7 @@ package com.example.NowToday.service;
 import com.example.NowToday.model.Rol;
 import com.example.NowToday.model.Usuario;
 import com.example.NowToday.repository.UsuarioRepository;
-import jakarta.servlet.http.HttpSession;
+//import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -26,8 +26,8 @@ public class UsuarioService implements IUsuarioService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    @Autowired
-    private HttpSession session;
+    /*@Autowired
+    private HttpSession session;*/
 
     @Override
     public Usuario registrarUsuario(Usuario usuario) {

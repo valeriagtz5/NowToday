@@ -5,7 +5,6 @@ import com.example.NowToday.model.HorarioAtencion;
 import com.example.NowToday.model.Servicio;
 import com.example.NowToday.repository.ServicioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -48,7 +47,7 @@ public class ServicioService {
                                        List<DayOfWeek> dias, LocalTime apertura, LocalTime cierre) {
 
         // Encontramos el servicio seleccionado por us id
-        Servicio servicio = servicioRepository.findById(id).orElse(null); // TODO Excepciones
+        Servicio servicio = servicioRepository.findById(id).orElse(null);
 
         // Actualizamos los datos del servicio
         servicio.setNombre(datos.getNombre());
