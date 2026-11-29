@@ -15,6 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.example.NowToday.dtos.DisponibilidadRequest;
 import com.example.NowToday.dtos.DisponibilidadResponse;
 import com.example.NowToday.dtos.ServicioResponse;
+import com.example.NowToday.exceptions.RecursoNoEncontradoException;
 import com.example.NowToday.model.CategoriaServicio;
 import com.example.NowToday.model.Servicio;
 import com.example.NowToday.service.ReservaService;
@@ -22,7 +23,7 @@ import com.example.NowToday.service.ServicioService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping ("/api/servicio")
+@RequestMapping ("/api/servicios")
 public class ServicioRestController {
     private final ServicioService servicioService;
     private final ReservaService reservaService;
@@ -55,7 +56,7 @@ public class ServicioRestController {
     private Servicio buscarActivo(Long id) {
         Servicio servicio = servicioService.obtenerPorId(id);
         if (servicio == null || !servicio.getActivo()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Servicio no encontrado o inactivo");
+            throw new RecursoNoEncontradoException("Servicio no encontrado o inactivo");
         }
         return servicio;
     }
@@ -69,4 +70,4 @@ public class ServicioRestController {
         }
     }
 
-}
+}

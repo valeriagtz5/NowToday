@@ -3,11 +3,9 @@ package com.example.NowToday.service;
 import com.example.NowToday.model.Rol;
 import com.example.NowToday.model.Usuario;
 import com.example.NowToday.repository.UsuarioRepository;
-//import jakarta.servlet.http.HttpSession;
+import com.example.NowToday.exceptions.RecursoNoEncontradoException;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -26,8 +24,6 @@ public class UsuarioService implements IUsuarioService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    /*@Autowired
-    private HttpSession session;*/
 
     @Override
     public Usuario registrarUsuario(Usuario usuario) {
@@ -49,30 +45,23 @@ public class UsuarioService implements IUsuarioService {
         return null; // Credenciales inválidas
     }
 
+    // Usuario de la sesión (vistas)
     @Override
     public Usuario obtenerUsuarioLogueado() {
-        Authentication autenticacion = SecurityContextHolder.getContext().getAuthentication();
-        if(autenticacion == null || !autenticacion.isAuthenticated() || "anonymousUser".equals(autenticacion.getPrincipal())){
-            throw new UsernameNotFoundException("No existe dicho usuario!");
-        }
-
-        if(autenticacion.getPrincipal() instanceof Usuario usuario){
-            return usuario;
-        }
-
-        String email = autenticacion.getName();
-        return usuarioRepository.findByEmail(email)
-            .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado!"));
-        
-            /*Long usuarioId = (Long) session.getAttribute("usuario_id");
+        Long usuarioId = (Long) session.getAttribute("usuario_id");
         if (usuarioId != null) {
             Optional<Usuario> usuarioOpt = usuarioRepository.findById(usuarioId);
             if (usuarioOpt.isPresent()) {
                 return usuarioOpt.get();
             }
         }
+        return null;
+    }
 
-        return null;*/
+    // Usuario del token (API)
+    public Usuario obtenerPorEmail(String email) {
+        return usuarioRepository.findByEmail(email)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Usuario no encontrado"));
     }
  
     public Usuario findByEmail(String correo){

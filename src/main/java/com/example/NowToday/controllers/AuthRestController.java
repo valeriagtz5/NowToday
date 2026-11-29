@@ -4,19 +4,18 @@ import java.time.LocalDate;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.example.NowToday.dtos.AuthResponse;
 import com.example.NowToday.dtos.LoginRequest;
 import com.example.NowToday.dtos.RegistroRequest;
 import com.example.NowToday.dtos.UsuarioResponse;
+import com.example.NowToday.exceptions.ReglaNegocioException;
 import com.example.NowToday.model.Rol;
 import com.example.NowToday.model.Usuario;
 import com.example.NowToday.repository.UsuarioRepository;
@@ -30,15 +29,14 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor 
 public class AuthRestController {
     
-    private final AuthenticationManager authenticationManager;
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
     @PostMapping("/registro")
-    public ResponseEntity<AuthResponse> registrar(@Valid @RequestAttribute RegistroRequest request){
+    public ResponseEntity<AuthResponse> registrar(@Valid @RequestBody RegistroRequest request){
         if(usuarioRepository.existsByEmail(request.getCorreo())) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+            throw new ReglaNegocioException("El correo ya está registrado");
         }
         Usuario nuevo = new Usuario();
         nuevo.setNombre(request.getNombre());
@@ -58,12 +56,11 @@ public class AuthRestController {
 
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
-        authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getCorreo(), request.getPassword())
-        );
+        Usuario usuario = usuarioRepository.findByEmail(request.getCorreo()).orElse(null);
 
-        Usuario usuario = usuarioRepository.findByEmail(request.getCorreo())
-                .orElseThrow();
+        if (usuario == null || !passwordEncoder.matches(request.getPassword(), usuario.getPassword())) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Credenciales inválidas");
+        }
 
         String jwtToken = jwtService.generateToken(usuario.getEmail());
 
@@ -75,6 +72,7 @@ public class AuthRestController {
         nuevo.setId(u.getId());
         nuevo.setEmail(u.getEmail());
         nuevo.setNombre(u.getNombre());
+        nuevo.setTelefono(u.getTelefono());
         nuevo.setFechaRegistro(u.getFechaRegistro());
         nuevo.setRol(u.getRol());
         return nuevo;

@@ -9,6 +9,8 @@ import com.example.NowToday.dtos.UsuarioResponse;
 import com.example.NowToday.model.Usuario;
 import com.example.NowToday.service.UsuarioService;
 
+import jakarta.servlet.http.HttpServletRequest;
+
 import lombok.RequiredArgsConstructor;
 
 @RestController 
@@ -19,8 +21,10 @@ public class UsuarioRestController {
     private final UsuarioService usuarioService;
 
     @GetMapping("/me")
-    public ResponseEntity<UsuarioResponse> obtenerPerfilActual(){
-        Usuario u = usuarioService.obtenerUsuarioLogueado();
+    public ResponseEntity<UsuarioResponse> obtenerPerfilActual(HttpServletRequest request){
+        // email guardado por JwtFilter
+        String email = (String) request.getAttribute("username");
+        Usuario u = usuarioService.obtenerPorEmail(email);
 
         UsuarioResponse response = new UsuarioResponse(
             u.getId(),
