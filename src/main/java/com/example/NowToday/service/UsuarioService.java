@@ -24,6 +24,8 @@ public class UsuarioService implements IUsuarioService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    @Autowired
+    private HttpSession session;
 
     @Override
     public Usuario registrarUsuario(Usuario usuario) {

@@ -4,16 +4,22 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.example.NowToday.dtos.CrearReservaRequest;
+import com.example.NowToday.exceptions.AccesoDenegadoException;
+import com.example.NowToday.exceptions.RecursoNoEncontradoException;
+import com.example.NowToday.exceptions.ReglaNegocioException;
 import com.example.NowToday.model.EstadoReserva;
 import com.example.NowToday.model.HorarioAtencion;
 import com.example.NowToday.model.Reserva;
 import com.example.NowToday.model.Servicio;
+import com.example.NowToday.model.Usuario;
 import com.example.NowToday.repository.ReservaRepository;
 import com.example.NowToday.repository.ServicioRepository;
 
@@ -128,5 +134,59 @@ public class ReservaService {
 
     public void confirmarReserva(EstadoReserva estado, Long id){
         reservaRepository.confirmarReserva(estado, id);
+    }
+
+    /*
+        Métodos para la API del cliente
+    */
+
+    // Crea la reserva solo si la hora está en la disponibilidad real del servicio
+    public Reserva crearReservaCliente(CrearReservaRequest request, Usuario usuario) {
+        Servicio servicio = servicioRepository.findById(request.getServicioId())
+                .filter(s -> Boolean.TRUE.equals(s.getActivo()))
+                .orElseThrow(() -> new RecursoNoEncontradoException("Servicio no encontrado o inactivo"));
+
+        LocalDateTime fechaHora = request.getFechaHora().truncatedTo(ChronoUnit.MINUTES);
+
+        List<LocalTime> disponibles = calcularHorariosDisponibles(servicio.getId(), fechaHora.toLocalDate());
+        if (!disponibles.contains(fechaHora.toLocalTime())) {
+            throw new ReglaNegocioException("La hora seleccionada no está disponible");
+        }
+
+        Reserva reserva = new Reserva();
+        reserva.setServicio(servicio);
+        reserva.setUsuario(usuario);
+        reserva.setFechaHora(fechaHora);
+        reserva.setNotas(request.getNotas());
+        reserva.setEstado(EstadoReserva.PENDIENTE);
+        reserva.setFechaCreacion(LocalDateTime.now());
+        return reservaRepository.save(reserva);
+    }
+
+    // Confirma o cancela una reserva del usuario
+    public Reserva cambiarEstadoCliente(Long idReserva, EstadoReserva nuevoEstado, Usuario usuario) {
+        Reserva reserva = reservaRepository.findById(idReserva)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Reserva no encontrada"));
+
+        // solo el dueño puede modificarla
+        if (!reserva.getUsuario().getId().equals(usuario.getId())) {
+            throw new AccesoDenegadoException("No puedes modificar una reserva de otro usuario");
+        }
+
+        if (nuevoEstado != EstadoReserva.CONFIRMADA && nuevoEstado != EstadoReserva.CANCELADA) {
+            throw new ReglaNegocioException("Solo se permite CONFIRMADA o CANCELADA");
+        }
+        if (reserva.getEstado() == EstadoReserva.CANCELADA) {
+            throw new ReglaNegocioException("La reserva ya está cancelada");
+        }
+        if (reserva.getFechaHora().isBefore(LocalDateTime.now())) {
+            throw new ReglaNegocioException("No se puede modificar una reserva pasada");
+        }
+        if (nuevoEstado == EstadoReserva.CONFIRMADA && reserva.getEstado() != EstadoReserva.PENDIENTE) {
+            throw new ReglaNegocioException("Solo se puede confirmar una reserva pendiente");
+        }
+
+        reserva.setEstado(nuevoEstado);
+        return reservaRepository.save(reserva);
     }
 }
