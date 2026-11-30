@@ -1,75 +1,79 @@
 <th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
     <title>NowToday - Agendar</title>
-    <main class="agendar-main">
-        <h1>Agendar</h1>
-        <hr>
+    <main class="reservar-main">
+        <h1 class="reservar-titulo">Agendar</h1>
+        <hr class="reservar-divider">
 
-        <!-- Consultar los horarios del servicio y la fecha elegida. -->
-        <form th:action="@{/reservar-admin}" method="get">
-            <div class="agendar-campo">
-                <label for="categoria-cita">Categoría</label>
-                <select id="categoria-cita" name="categoria">
-                    <option value="">Todas las categorías</option>
-                    <option th:each="c : ${categorias}" th:value="${c}"
-                            th:text="${c}" th:selected="${c == categoriaSeleccionada}"></option>
-                </select>
-            </div>
-            <div class="agendar-campo">
-                <label for="servicio-cita">Servicio</label>
-                <select id="servicio-cita" name="idServicio">
-                    <option th:if="${#lists.isEmpty(servicios)}" value="">Sin servicios disponibles</option>
-                    <option th:each="s : ${servicios}" th:value="${s.id}"
-                            th:text="${s.nombre}" th:selected="${s.id == servicioIdSeleccionado}"></option>
-                </select>
-            </div>
-            <div class="agendar-campo">
-                <label for="fecha-cita">Fecha</label>
-                <input type="date" id="fecha-cita" name="fecha" th:value="${fechaSeleccionada}" required>
-            </div>
-            <button type="submit">Ver horarios</button>
-        </form>
+        <div class="reservar-superior">
 
-        <section class="agendar-horarios" aria-labelledby="horarios-titulo">
-            <h2 id="horarios-titulo">Horarios disponibles</h2>
-            <p th:text="${#temporals.format(fechaSeleccionada, 'dd/MM/yyyy')}"></p>
-            <div class="agendar-horas">
-                <a th:each="hora : ${horariosDisponibles}"
-                   th:href="@{/reservar-admin(idServicio=${servicioIdSeleccionado}, categoria=${categoriaSeleccionada}, fecha=${fechaSeleccionada}, hora=${hora})}"
-                   th:text="${#temporals.format(hora, 'HH:mm')}"
-                   th:classappend="${hora == horaSeleccionada} ? 'hora-elegida' : ''"
-                   th:aria-current="${hora == horaSeleccionada ? 'true' : null}"></a>
-            </div>
-            <p th:if="${servicio == null}">No hay servicios disponibles.</p>
-            <p th:if="${servicio != null and #lists.isEmpty(horariosDisponibles)}">No hay horarios disponibles para esta fecha.</p>
-        </section>
+            <!-- Consultar los horarios del servicio y la fecha elegida. -->
+            <form class="reservar-consulta" th:action="@{/reservar-admin}" method="get">
+                <div class="reservar-campo">
+                    <label for="categoria-cita">Categoría</label>
+                    <select id="categoria-cita" name="categoria">
+                        <option value="">Todas las categorías</option>
+                        <option th:each="c : ${categorias}" th:value="${c}"
+                                th:text="${c}" th:selected="${c == categoriaSeleccionada}"></option>
+                    </select>
+                </div>
+                <div class="reservar-campo">
+                    <label for="servicio-cita">Servicio</label>
+                    <select id="servicio-cita" name="idServicio">
+                        <option th:if="${#lists.isEmpty(servicios)}" value="">Sin servicios disponibles</option>
+                        <option th:each="s : ${servicios}" th:value="${s.id}"
+                                th:text="${s.nombre}" th:selected="${s.id == servicioIdSeleccionado}"></option>
+                    </select>
+                </div>
+                <div class="reservar-campo">
+                    <label for="fecha-cita">Fecha</label>
+                    <input type="date" id="fecha-cita" name="fecha" th:value="${fechaSeleccionada}" required>
+                </div>
+                <button type="submit" class="reservar-ver">Ver horarios</button>
+            </form>
 
+            <section class="reservar-horarios" aria-labelledby="horarios-titulo">
+                <h2 id="horarios-titulo">Horarios disponibles</h2>
+                <p class="reservar-fecha"
+                        th:text="${#temporals.format(fechaSeleccionada, 'dd/MM/yyyy')}"></p>
+                <div class="reservar-horas">
+                    <a class="reservar-hora"
+                       th:each="hora : ${horariosDisponibles}"
+                       th:href="@{/reservar-admin(idServicio=${servicioIdSeleccionado}, categoria=${categoriaSeleccionada}, fecha=${fechaSeleccionada}, hora=${hora})}"
+                       th:text="${#temporals.format(hora, 'HH:mm')}"
+                       th:classappend="${hora == horaSeleccionada} ? 'hora-elegida' : ''"
+                       th:aria-current="${hora == horaSeleccionada ? 'true' : null}"></a>
+                </div>
+                <p class="reservar-sin-horas" th:if="${servicio == null}">No hay servicios disponibles.</p>
+                <p class="reservar-sin-horas" th:if="${servicio != null and #lists.isEmpty(horariosDisponibles)}">No hay horarios disponibles para esta fecha.</p>
+            </section>
+        </div>
         <!-- Guardar la cita con el servicio, la fecha y la hora seleccionados. -->
-        <form th:action="@{/reservar-admin}" method="post">
+        <form class="reservar-formulario" th:action="@{/reservar-admin}" method="post">
             <h2>Datos del cliente</h2>
             <input type="hidden" name="idServicio" th:value="${servicioIdSeleccionado}">
             <input type="hidden" name="fecha" th:value="${fechaSeleccionada}">
             <input type="hidden" name="hora" th:value="${horaSeleccionada}">
-            <div class="agendar-campo">
+            <div class="reservar-campo">
                 <label for="nombre-cliente">Nombre del cliente</label>
                 <input type="text" id="nombre-cliente" name="nombreCliente" autocomplete="name" required>
             </div>
-            <div class="agendar-campo">
+            <div class="reservar-campo">
                 <label for="telefono-cliente">Número de teléfono</label>
                 <input type="tel" id="telefono-cliente" name="telCliente" autocomplete="tel" required>
             </div>
-            <div class="agendar-campo">
+            <div class="reservar-campo">
                 <label for="correo-cliente">Correo</label>
                 <input type="email" id="correo-cliente" name="correoCliente" autocomplete="email" aria-describedby="aviso-cuenta" required>
             </div>
-            <div class="agendar-campo">
+            <div class="reservar-campo">
                 <label for="detalle-cita">Detalle</label>
                 <input type="text" id="detalle-cita" name="notas" required>
             </div>
-            <p class="agendar-aviso" id="aviso-cuenta">Si el correo es nuevo, se creará una cuenta con la contraseña temporal <strong>1234</strong>.</p>
-            <p class="agendar-aviso" th:if="${horaSeleccionada == null}">Selecciona un horario disponible para agendar.</p>
-            <div class="agendar-acciones">
-                <button type="submit" th:disabled="${servicioIdSeleccionado == null or horaSeleccionada == null}">Agendar</button>
-                <a th:href="@{/reservaciones-agendadas}">Cancelar</a>
+            <p class="reservar-aviso" id="aviso-cuenta">Si el correo es nuevo, se creará una cuenta con la contraseña temporal <strong>1234</strong>.</p>
+            <p class="reservar-aviso" th:if="${horaSeleccionada == null}">Selecciona un horario disponible para agendar.</p>
+            <div class="reservar-acciones">
+                <button type="submit" class="btn-guardar" th:disabled="${servicioIdSeleccionado == null or horaSeleccionada == null}">Agendar</button>
+                <a class="btn-cancelar" th:href="@{/reservaciones-agendadas}">Cancelar</a>
             </div>
         </form>
     </main>

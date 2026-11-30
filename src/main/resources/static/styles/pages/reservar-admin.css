@@ -1,0 +1,241 @@
+.reservar-main{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+.reservar-titulo{
+    margin: 30px 0 12px;
+    text-align: center;
+    font-size: 28px;
+    color: var(--heading);
+}
+
+.reservar-divider{
+    max-width: 520px;
+    margin: 0 auto 40px;
+}
+
+.reservar-superior{
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.reservar-consulta{
+    flex: 1;
+    max-width: 380px;
+}
+
+.reservar-horarios{
+    width: 220px;
+    flex-shrink: 0;
+    padding: 20px 16px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    text-align: center;
+}
+
+.reservar-horarios h2{
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--heading);
+}
+
+.reservar-fecha{
+    margin: 4px 0 18px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.reservar-horas{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 260px;
+    padding: 2px 4px;
+    overflow-y: auto;
+}
+
+.reservar-hora{
+    display: block;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background-color: var(--action);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.reservar-hora:hover{
+    opacity: 0.85;
+}
+
+.reservar-hora.hora-elegida{
+    outline: 3px solid var(--heading);
+    outline-offset: 2px;
+}
+
+.reservar-sin-horas{
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.reservar-campo{
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.reservar-campo label{
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--label);
+}
+
+.reservar-main input[type="text"],
+.reservar-main input[type="tel"],
+.reservar-main input[type="email"],
+.reservar-main input[type="date"],
+.reservar-main select {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.reservar-main select {
+    cursor: pointer;
+}
+
+.reservar-main input:focus-visible,
+.reservar-main select:focus-visible {
+    outline: 2px solid var(--btn-border);
+    outline-offset: 1px;
+}
+
+.reservar-ver {
+    display: block;
+    margin-left: auto;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--card-bg);
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.reservar-ver:hover {
+    opacity: 0.85;
+}
+
+.reservar-formulario {
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.reservar-formulario h2 {
+    margin-bottom: 22px;
+    font-size: 18px;
+    color: var(--heading);
+}
+
+.reservar-formulario .reservar-campo {
+    grid-template-columns: 170px 1fr;
+}
+
+.reservar-aviso {
+    margin: 12px 0 0 186px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.reservar-acciones {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 36px;
+}
+
+.reservar-acciones .btn-guardar {
+    background-color: var(--accent);
+    color: #333333;
+    border: 1px solid #8d8b7b;
+}
+
+.reservar-acciones .btn-cancelar {
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.reservar-sin-horas {
+    margin-top: 12px;
+}
+
+.btn-guardar:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .reservar-superior {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 28px;
+    }
+
+    .reservar-consulta {
+        max-width: none;
+    }
+
+    .reservar-horarios {
+        width: 100%;
+    }
+
+    .reservar-horas {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-height: none;
+    }
+
+    .reservar-hora {
+        min-width: 100px;
+    }
+
+    .reservar-campo,
+    .reservar-formulario .reservar-campo {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .reservar-aviso {
+        margin-left: 0;
+    }
+
+    .reservar-acciones {
+        gap: 15px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
