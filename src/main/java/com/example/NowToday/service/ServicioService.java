@@ -21,6 +21,7 @@ import java.util.UUID;
 public class ServicioService {
 
     private static final String UPLOAD_DIR = "src/main/resources/static/uploads/";
+    private static final String IMAGEN_POR_DEFECTO = "entrada-spa.jpg";
 
     @Autowired
     private ServicioRepository servicioRepository;
@@ -30,8 +31,8 @@ public class ServicioService {
                                       List<DayOfWeek> dias, LocalTime apertura, LocalTime cierre) {
 
         // Usamos el método auxiliar para guardar la imagen, se queda por defecto en caso de fallar.
-        String nombreArchivo = "default.png";
-        if (!imagen.isEmpty()) {
+        String nombreArchivo = IMAGEN_POR_DEFECTO;
+        if (imagen != null && !imagen.isEmpty()) {
             nombreArchivo = guardarImagenLocal(imagen);
         }
         servicio.setUrlImagen(nombreArchivo);
@@ -106,7 +107,7 @@ public class ServicioService {
 
         } catch (IOException e) {
             e.printStackTrace();
-            return "default.png";
+            return IMAGEN_POR_DEFECTO;
             // En un proyecto real, manejamos una exepción apropiadamente (ej. redirigir con error)
         }
 

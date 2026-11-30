@@ -49,7 +49,7 @@
                 <div class="subir-imagen">
                     <img class="imagen-actual"
                          th:if="${servicio.id != null and not #strings.isEmpty(servicio.urlImagen) and servicio.urlImagen != 'default.png'}"
-                         th:src="@{/uploads/{img}(img=${servicio.urlImagen})}" alt="Imagen actual">
+                         th:src="${servicio.urlImagen == 'entrada-spa.jpg' ? '/imgs/entrada-spa.jpg' : '/uploads/' + servicio.urlImagen}" alt="Imagen actual">
 
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

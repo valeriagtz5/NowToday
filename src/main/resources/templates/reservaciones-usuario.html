@@ -21,7 +21,7 @@
         <section class="contenedor-reservaciones">
             <article class="card-reservacion" th:each="r : ${reservas}">
                 <div class="card-reservacion-img">
-                    <img th:src="@{/uploads/{img}(img=${r.servicio.urlImagen})}" th:alt="${r.servicio.nombre}">
+                    <img th:src="${r.servicio.urlImagen == 'entrada-spa.jpg' ? '/imgs/entrada-spa.jpg' : '/uploads/' + r.servicio.urlImagen}" th:alt="${r.servicio.nombre}">
                 </div>
 
                 <div class="card-reservacion-info">

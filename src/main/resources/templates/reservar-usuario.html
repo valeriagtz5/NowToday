@@ -3,7 +3,7 @@
     <main class="reserva-container">
         <h1 th:text="${servicio.nombre}">Masaje Facial</h1>
         <section class="img-servicio">
-            <img th:src="@{/uploads/{img}(img=${servicio.urlImagen})}" th:alt="${servicio.nombre}">
+            <img th:src="${servicio.urlImagen == 'entrada-spa.jpg' ? '/imgs/entrada-spa.jpg' : '/uploads/' + servicio.urlImagen}" th:alt="${servicio.nombre}">
         </section>
 
         <section class="detalles-servicio">
@@ -28,7 +28,7 @@
                     <li th:each="beneficio : ${servicio.beneficios}" th:text="{$beneficio}">beneficio...</li>
                 </ul>
                     tmb se ocupa la foto esa de los beneficios, justo como lo habíamos planteado en el figma
-                <img th:src="@{/uploads/{img}(img=${servicio.urlImagen})}" th:alt="${servicio.nombre}">
+                <img th:src="${servicio.urlImagen == 'entrada-spa.jpg' ? '/imgs/entrada-spa.jpg' : '/uploads/' + servicio.urlImagen}" th:alt="${servicio.nombre}">
             </div>
             -->
         </section>

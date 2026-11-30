@@ -24,8 +24,10 @@
 
      <article class="tarjeta-servicio" th:each="s : ${servicios}">
          <div class="card-img">
-             <img th:if="${not #strings.isEmpty(s.urlImagen) and s.urlImagen != 'default.png'}"
+             <img th:if="${not #strings.isEmpty(s.urlImagen) and s.urlImagen != 'default.png' and s.urlImagen != 'entrada-spa.jpg'}"
                   th:src="@{/uploads/{img}(img=${s.urlImagen})}" th:alt="${s.nombre}" loading="lazy">
+             <img th:if="${s.urlImagen == 'entrada-spa.jpg'}"
+                  th:src="@{/imgs/entrada-spa.jpg}" th:alt="${s.nombre}" loading="lazy">
              <th:block th:if="${#strings.isEmpty(s.urlImagen) or s.urlImagen == 'default.png'}" th:switch="${s.categoria.name()}">
                  <img th:case="'TERAPIA'" th:src="@{/imgs/masaje-sueco.jpg}" th:alt="${s.nombre}" loading="lazy">
                  <img th:case="'TRATAMIENTOS'" th:src="@{/imgs/masaje-facial.jpg}" th:alt="${s.nombre}" loading="lazy">
