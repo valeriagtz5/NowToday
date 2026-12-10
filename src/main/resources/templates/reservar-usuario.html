@@ -3,7 +3,7 @@
     <main class="reserva-container">
         <h1 th:text="${servicio.nombre}">Masaje Facial</h1>
         <section class="img-servicio">
-            <img th:src="${servicio.urlImagen == 'entrada-spa.jpg' ? '/imgs/entrada-spa.jpg' : '/uploads/' + servicio.urlImagen}" th:alt="${servicio.nombre}">
+            <img th:src="${servicio.urlImagen == 'entrada-spa.jpg' ? '/imgs/entrada-spa.jpg' : '/uploads/' + servicio.urlImagen}" th:alt="${servicio.nombre}" onerror="this.onerror=null; this.src='/imgs/entrada-spa.jpg'">
         </section>
 
         <section class="detalles-servicio">
@@ -36,19 +36,19 @@
         <!-- falta ver q onda con el calendario -->
         <section class="calendario-agendar">
             <div class="agendar-calendario-card">
-                <form th:action="@{/reservar-admin}" method="get" class="calendario-widget">
-                    <input type="hidden" name="servicioId" th:value="${servicioIdSeleccionado}" />
-                    <input type="date" name="fecha" th:value="${fechaSeleccionada}" onchange="this.form.submit()" />
+                <form th:action="@{/reservar-usuario/{id}(id=${servicio.id})}" method="get" class="calendario-widget">
+                    <input type="date" name="fecha" th:value="${fechaSeleccionada}" th:min="${#temporals.createToday()}" onchange="this.form.submit()" />
                 </form>
 
                 <div class="citas-disponibles-widget">
+                    <p th:if="${error}" style="color: #C01212; font-weight: 600;" th:text="${error}"></p>
                     <h3 class="citas-titulo">Citas disponibles</h3>
                     <p class="citas-fecha" th:text="${#temporals.format(fechaSeleccionada, 'dd MMM')}">fecha
                         seleccionada</p>
 
                     <div class="citas-horas">
                         <a th:each="bloqueHora : ${horariosDisponibles}"
-                            th:href="@{/reservar-usuario/{id}(id=${servicio.id}, fecha=${fechaSeleecionada}, hora=${bloqueHora})}"
+                            th:href="@{/reservar-usuario/{id}(id=${servicio.id}, fecha=${fechaSeleccionada}, hora=${bloqueHora})}"
                             class="btn-hora" th:text="${#temporals.format(bloqueHora, 'h:mm a')}">
                             hora
                         </a>
@@ -70,9 +70,10 @@
                         <p th:if="${reserva != null and reserva.fechaHora != null}" th:text="${#temporals.format(reserva.fechaHora, 'dd/MMM h:mm a')}">fecha hora</p>
                     </div>
 
-                    <form th:action="@{/reservar-usuario}" th:object="${reserva}" method="post">
-                        <input type="hidden" th:field="*{servicio.id}" />
-                        <input type="hidden" th:field="*{fechaHora}" />
+                    <form th:action="@{/reservar-usuario}" method="post">
+                        <input type="hidden" name="idServicio" th:value="${servicio.id}" />
+                        <input type="hidden" name="fecha" th:value="${fechaSeleccionada}" />
+                        <input type="hidden" name="hora" th:value="${horaSeleccionada}" />
                         <button type="submit" class="btn-confirmar-reserva">Reservar</button>
                     </form>
                 </div>

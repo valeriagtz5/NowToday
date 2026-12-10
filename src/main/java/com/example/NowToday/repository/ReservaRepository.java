@@ -41,7 +41,7 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
     /*
         esto es para que los admin consulten las reservas a futuro
     */
-    @Query("SELECT r FROM Reserva r WHERE r.estado = :confirmada or r.estado = :pendiente and r.fechaHora >= CURRENT_TIMESTAMP")
+    @Query("SELECT r FROM Reserva r WHERE (r.estado = :confirmada or r.estado = :pendiente) and r.fechaHora >= CURRENT_TIMESTAMP")
     List<Reserva> findReservas(@Param("confirmada") EstadoReserva confirmada, @Param("pendiente") EstadoReserva pendiente);
 
     @Modifying

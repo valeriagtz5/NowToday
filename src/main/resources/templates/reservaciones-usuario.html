@@ -1,8 +1,9 @@
 <th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
     <title>NowToday - Mis Reservaciones</title>
-    <main>
+    <main class="reservas-usuario">
         <h1>Mis Reservaciones</h1>
         <hr>
+        <p th:if="${error}" style="color: #C01212; font-weight: 600;" th:text="${error}"></p>
         <!-- Barra de Búsqueda y Filtros -->
         <section class="filtro-reservas">
             <label for="select-filtro">Buscar por:</label>
@@ -21,7 +22,7 @@
         <section class="contenedor-reservaciones">
             <article class="card-reservacion" th:each="r : ${reservas}">
                 <div class="card-reservacion-img">
-                    <img th:src="${r.servicio.urlImagen == 'entrada-spa.jpg' ? '/imgs/entrada-spa.jpg' : '/uploads/' + r.servicio.urlImagen}" th:alt="${r.servicio.nombre}">
+                    <img th:src="${r.servicio.urlImagen == 'entrada-spa.jpg' ? '/imgs/entrada-spa.jpg' : '/uploads/' + r.servicio.urlImagen}" th:alt="${r.servicio.nombre}" onerror="this.onerror=null; this.src='/imgs/entrada-spa.jpg'">
                 </div>
 
                 <div class="card-reservacion-info">

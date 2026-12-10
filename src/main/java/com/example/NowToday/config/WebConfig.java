@@ -28,14 +28,19 @@ public class WebConfig implements WebMvcConfigurer {
                 .addResourceLocations(uploadDir.toUri().toString());
     }
 
-    // Registra el interceptor para proteger únicamente las rutas del administrador
+    // Registra el interceptor para proteger las rutas que necesitan sesión
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(authInterceptor)
-                .addPathPatterns( // Protege todas las vistas del panel de administración
+                .addPathPatterns( // Vistas que requieren una sesión iniciada
                         "/admin/**",
                         "/registrar-servicio",
-                        "/metricas"
+                        "/metricas",
+                        "/reservar-admin",
+                        "/reservaciones-agendadas",
+                        "/reservar-usuario/**",
+                        "/reservaciones-usuario/**",
+                        "/perfil/**"
                 )
                 .excludePathPatterns(
                         "/",

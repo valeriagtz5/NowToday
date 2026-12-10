@@ -14,12 +14,16 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.example.NowToday.dtos.CrearReservaRequest;
+import com.example.NowToday.exceptions.AccesoDenegadoException;
+import com.example.NowToday.exceptions.RecursoNoEncontradoException;
+import com.example.NowToday.exceptions.ReglaNegocioException;
 import com.example.NowToday.model.CategoriaServicio;
 import com.example.NowToday.model.EstadoReserva;
 import com.example.NowToday.model.Reserva;
@@ -81,10 +85,29 @@ public class ReservaController {
         return "reservar-usuario";
     }
 
+    // La agenda del cliente empieza eligiendo un servicio del catálogo
+    @GetMapping("/reservar-usuario")
+    public String mostrarAgendaUsuario() {
+        return "redirect:/catalogo";
+    }
+
     @PostMapping("/reservar-usuario")
-    public String procesarReservarUsuario(@ModelAttribute Reserva reserva){
-        reserva.setUsuario(usuarioService.obtenerUsuarioLogueado());
-        reservaService.registrarReserva(reserva);
+    public String procesarReservarUsuario(
+                                          @RequestParam("idServicio") Long idServicio,
+                                          @RequestParam("fecha") @DateTimeFormat(iso=DateTimeFormat.ISO.DATE) LocalDate fecha,
+                                          @RequestParam("hora") @DateTimeFormat(iso=DateTimeFormat.ISO.TIME) LocalTime hora,
+                                          RedirectAttributes redirect){
+        CrearReservaRequest request = new CrearReservaRequest();
+        request.setServicioId(idServicio);
+        request.setFechaHora(LocalDateTime.of(fecha, hora));
+
+        try {
+            reservaService.crearReservaCliente(request, usuarioService.obtenerUsuarioLogueado());
+        } catch (ReglaNegocioException | RecursoNoEncontradoException e) {
+            redirect.addFlashAttribute("error", e.getMessage());
+            redirect.addAttribute("fecha", fecha.toString());
+            return "redirect:/reservar-usuario/" + idServicio;
+        }
         return "redirect:/reservaciones-usuario";
     }
 
@@ -97,14 +120,22 @@ public class ReservaController {
     }
 
     @PostMapping("/reservaciones-usuario/{id}/confirmar")
-    public String procesarConfirmarReservaUsuario(@PathVariable("id") Long idReserva){
-        reservaService.confirmarReserva(EstadoReserva.CONFIRMADA, idReserva);
-        return "redirect:/reservaciones-usuario";
+    public String procesarConfirmarReservaUsuario(@PathVariable("id") Long idReserva, RedirectAttributes redirect){
+        return cambiarEstadoUsuario(idReserva, EstadoReserva.CONFIRMADA, redirect);
     }
 
     @PostMapping("/reservaciones-usuario/{id}/cancelar")
-    public String procesarCancelarReservaUsuario(@PathVariable("id") Long idReserva){
-        reservaService.cancelarReserva(idReserva);
+    public String procesarCancelarReservaUsuario(@PathVariable("id") Long idReserva, RedirectAttributes redirect){
+        return cambiarEstadoUsuario(idReserva, EstadoReserva.CANCELADA, redirect);
+    }
+
+    // Reutiliza las validaciones del servicio: dueño de la reserva, estado actual y fecha futura
+    private String cambiarEstadoUsuario(Long idReserva, EstadoReserva estado, RedirectAttributes redirect) {
+        try {
+            reservaService.cambiarEstadoCliente(idReserva, estado, usuarioService.obtenerUsuarioLogueado());
+        } catch (ReglaNegocioException | RecursoNoEncontradoException | AccesoDenegadoException e) {
+            redirect.addFlashAttribute("error", e.getMessage());
+        }
         return "redirect:/reservaciones-usuario";
     }
 
