@@ -1,62 +1,68 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil | NowToday</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NowToday - Mi perfil</title>
     <link rel="stylesheet" href="css/styles.css">
     <script type="module" src="js/pages/perfil.js"></script>
 </head>
-
 <body>
     <header class="header"></header>
-    <main class="perfil-page">
-        <h1>Perfil de usuario</h1>
-        <section id="metricas-perfil" class="metricas-perfil" aria-label="Resumen de reservas"></section>
-        <section class="perfil-grid">
-            <article class="perfil-panel">
-                <h2>Datos personales</h2>
-                <form id="form-perfil" novalidate>
-                    <div class="form-group">
-                        <label for="nombre">Nombre</label>
-                        <input id="nombre" name="nombre" type="text" autocomplete="name">
-                        <small class="campo-error" data-error-de="nombre"></small>
-                    </div>
-                    <div class="form-group">
-                        <label for="correo">Correo</label>
-                        <input id="correo" name="correo" type="email" disabled>
-                    </div>
-                    <div class="form-group">
-                        <label for="telefono">Teléfono</label>
-                        <input id="telefono" name="telefono" type="tel" inputmode="numeric" maxlength="10">
-                        <small class="campo-error" data-error-de="telefono"></small>
-                    </div>
-                    <p class="form-mensaje"></p>
-                    <button type="submit" class="btn-guardar">Guardar cambios</button>
-                </form>
-            </article>
 
-            <article class="perfil-panel">
-                <h2>Cambiar contraseña</h2>
-                <form id="form-password" novalidate>
-                    <div class="form-group">
-                        <label for="contraseniaActual">Contraseña actual</label>
-                        <input id="contraseniaActual" name="contraseniaActual" type="password" autocomplete="current-password">
-                        <small class="campo-error" data-error-de="contraseniaActual"></small>
-                    </div>
-                    <div class="form-group">
-                        <label for="contraseniaNueva">Contraseña nueva</label>
-                        <input id="contraseniaNueva" name="contraseniaNueva" type="password" autocomplete="new-password">
-                        <small class="campo-error" data-error-de="contraseniaNueva"></small>
-                    </div>
-                    <p class="form-mensaje"></p>
-                    <button type="submit" class="btn-guardar">Actualizar contraseña</button>
-                </form>
-            </article>
+    <main>
+        <h1>Mi perfil</h1>
+        <hr>
+
+        <section id="metricas-perfil" class="metricas-perfil" aria-label="Resumen de reservas"></section>
+
+        <section class="auth-card">
+            <form id="form-perfil" class="auth-form" novalidate>
+                <p class="form-mensaje" aria-live="polite"></p>
+
+                <div class="form-group">
+                    <label for="correo">Correo:</label>
+                    <input id="correo" name="correo" type="email" disabled>
+                </div>
+
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input id="nombre" name="nombre" type="text" autocomplete="name">
+                    <span class="campo-error" data-error-de="nombre"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono">Teléfono:</label>
+                    <input id="telefono" name="telefono" type="tel" inputmode="numeric" maxlength="10">
+                    <span class="campo-error" data-error-de="telefono"></span>
+                </div>
+
+                <button type="submit" class="btn-ingresar">Guardar cambios</button>
+            </form>
+        </section>
+
+        <section class="auth-card">
+            <h2>Cambiar contraseña</h2>
+            <form id="form-password" class="auth-form" novalidate>
+                <p class="form-mensaje" aria-live="polite"></p>
+
+                <div class="form-group">
+                    <label for="contraseniaActual">Contraseña actual:</label>
+                    <input id="contraseniaActual" name="contraseniaActual" type="password" autocomplete="current-password">
+                    <span class="campo-error" data-error-de="contraseniaActual"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="contraseniaNueva">Nueva contraseña:</label>
+                    <input id="contraseniaNueva" name="contraseniaNueva" type="password" autocomplete="new-password">
+                    <span class="campo-error" data-error-de="contraseniaNueva"></span>
+                </div>
+
+                <button type="submit" class="btn-ingresar">Cambiar contraseña</button>
+            </form>
         </section>
     </main>
+
     <footer></footer>
 </body>
-
 </html>

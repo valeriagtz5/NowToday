@@ -1,16 +1,47 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Detalle del servicio | NowToday</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="api.js" defer></script>
-  <script src="servicio.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NowToday - Servicio</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/pages/servicio.js"></script>
 </head>
 <body>
-  <header class="barra"><a class="marca" href="catalogo.html">Now<span>Today</span></a><nav><a href="catalogo.html">Catálogo</a><a href="login.html">Iniciar sesión</a></nav></header>
-  <main class="contenedor"><a class="volver" href="catalogo.html">← Volver al catálogo</a><p id="estado" class="estado">Cargando servicio...</p><p id="error" class="aviso error" role="alert" hidden></p><section id="detalle" class="detalle" hidden></section></main>
-  <footer>NowToday · Tu bienestar, a tu tiempo</footer>
+    <header class="header"></header>
+
+    <main class="reserva-container">
+        <h1 id="nombre-servicio">Servicio</h1>
+        <div id="estado"></div>
+
+        <div id="detalle" hidden>
+            <section class="img-servicio">
+                <img id="imagen-servicio" src="img/entrada-spa.jpg" alt="">
+            </section>
+
+            <section class="detalles-servicio">
+                <h2>Detalles del Tratamiento</h2>
+                <h4 id="costo-servicio"></h4>
+                <small>IVA incluido. No contempla propinas.</small>
+                <h4 id="duracion-servicio"></h4>
+                <small>La sesión se puede extender hasta <strong>15</strong> minutos.</small>
+            </section>
+
+            <section class="descripcion-servicio">
+                <h3>Descripción</h3>
+                <p id="descripcion-servicio"></p>
+            </section>
+
+            <div class="servicio-reservar">
+                <a id="link-reservar" class="btn-confirmar-reserva" href="reservar.html">Reservar</a>
+            </div>
+        </div>
+
+        <section class="banner">
+            <p>Agenda tu cita hoy.</p>
+        </section>
+    </main>
+
+    <footer></footer>
 </body>
 </html>

@@ -10,12 +10,12 @@ const ENLACES_PUBLICOS = [
 ];
 
 const ENLACES_SESION = [
-    { href: 'mis-reservas.html', texto: 'Mis reservas' },
+    { href: 'mis-reservas.html', texto: 'Reservas' },
     { href: 'perfil.html', texto: 'Perfil' }
 ];
 
 const ENLACES_INVITADO = [
-    { href: 'login.html', texto: 'Iniciar sesión' },
+    { href: 'login.html', texto: 'Iniciar Sesión' },
     { href: 'registro.html', texto: 'Registro' }
 ];
 
@@ -40,8 +40,7 @@ export function renderHeader() {
     });
 
     if (usuario) {
-        items.push(`<li class="nav-usuario">Hola, ${escapeHtml(primerNombre(usuario.nombre))}</li>`);
-        items.push('<li><a href="#" data-accion="logout">Cerrar sesión</a></li>');
+        items.push('<li><a href="#" data-accion="logout">Cerrar Sesión</a></li>');
     }
 
     header.innerHTML = `
@@ -70,10 +69,10 @@ export function renderFooter() {
         <div class="redes">
             <h4>Redes Sociales</h4>
             <ul>
-                <li><a href="#" aria-label="Red social 1">Red Social 1</a></li>
-                <li><a href="#" aria-label="Red social 2">Red Social 2</a></li>
-                <li><a href="#" aria-label="Red social 3">Red Social 3</a></li>
-                <li><a href="#" aria-label="Red social 4">Red Social 4</a></li>
+                <li><a href="#">Red Social 1</a></li>
+                <li><a href="#">Red Social 2</a></li>
+                <li><a href="#">Red Social 3</a></li>
+                <li><a href="#">Red Social 4</a></li>
             </ul>
         </div>`;
 }
@@ -212,8 +211,4 @@ export function formatearFecha(fechaIso, conHora = true) {
     const opciones = { day: 'numeric', month: 'long', year: 'numeric' };
     if (conHora) Object.assign(opciones, { hour: '2-digit', minute: '2-digit' });
     return fecha.toLocaleString('es-MX', opciones);
-}
-
-function primerNombre(nombre) {
-    return (nombre || '').trim().split(/\s+/)[0];
 }

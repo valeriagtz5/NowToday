@@ -1,27 +1,33 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catálogo | NowToday</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="api.js" defer></script>
-  <script src="catalogo.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NowToday - Catálogo</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/pages/catalogo.js"></script>
 </head>
 <body>
-  <header class="barra"><a class="marca" href="catalogo.html">Now<span>Today</span></a><nav><a href="catalogo.html">Catálogo</a><a href="login.html">Iniciar sesión</a></nav></header>
-  <main class="contenedor">
-    <p class="sobrelinea">TU MOMENTO DE BIENESTAR</p>
-    <h1>Encuentra tu servicio</h1>
-    <p class="intro">Explora nuestros tratamientos y reserva el horario que mejor te funcione.</p>
-    <section class="controles" aria-label="Buscar servicios">
-      <label>Buscar<input id="busqueda" type="search" placeholder="Ej. masaje relajante" autocomplete="off"></label>
-      <label>Categoría<select id="categoria"><option value="">Todas las categorías</option><option value="TERAPIA">Terapia corporal</option><option value="TRATAMIENTOS">Tratamientos faciales</option><option value="HIDROTERAPIA">Hidroterapia</option></select></label>
-    </section>
-    <p id="estado" class="estado" role="status">Cargando servicios...</p>
-    <p id="error" class="aviso error" role="alert" hidden></p>
-    <div id="catalogo"></div>
-  </main>
-  <footer>NowToday · Tu bienestar, a tu tiempo</footer>
+    <header class="header"></header>
+
+    <main class="catalogo-main">
+        <h1>Catálogo</h1>
+        <hr class="catalogo-divider">
+
+        <section class="catalogo-filtros" aria-label="Buscar servicios">
+            <label for="busqueda">Buscar:</label>
+            <input id="busqueda" class="input-buscar" type="search" placeholder="Ej. masaje relajante" autocomplete="off">
+            <select id="categoria" class="select-buscar" aria-label="Categoría">
+                <option value="">Todas las categorías</option>
+                <option value="TERAPIA">Terapia corporal</option>
+                <option value="TRATAMIENTOS">Tratamientos faciales</option>
+                <option value="HIDROTERAPIA">Hidroterapias</option>
+            </select>
+        </section>
+
+        <div id="catalogo" aria-live="polite"></div>
+    </main>
+
+    <footer></footer>
 </body>
 </html>

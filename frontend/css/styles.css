@@ -2,11 +2,13 @@
 @import url(layout.css);
 @import url(components.css);
 @import url(main.css);
-@import url(ui.css);
 
 @import url('pages/auth.css');
 @import url('pages/inicio.css');
 @import url('pages/catalogo.css');
-@import url('pages/agendar.css');
 @import url('pages/agenda.css');
-@import url('pages/persona4.css');
+@import url('pages/agendar.css');
+@import url('pages/reservar-usuario.css');
+@import url('pages/reserva.css');
+
+@import url(ui.css);

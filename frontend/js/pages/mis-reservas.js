@@ -59,22 +59,34 @@ function crearTarjeta(reserva) {
     const modificable = !pasada && estado !== 'CANCELADA' && estado !== 'COMPLETADA';
 
     return `
-        <article class="tarjeta-reserva">
-            <img src="${urlImagenServicio({ urlImagen: reserva.urlImagen, categoria: reserva.categoria })}"
-                 alt="${escapeHtml(reserva.servicioNombre)}" loading="lazy">
-            <div>
-                <h2>${escapeHtml(reserva.servicioNombre)}</h2>
-                <p class="reserva-meta">${escapeHtml(formatearFecha(reserva.fechaHora))}</p>
-                <p class="reserva-meta">${formatearPrecio(reserva.costo)}</p>
-                <span class="estado-reserva estado-${estado}">${estado}</span>
-                ${reserva.notas ? `<p>${escapeHtml(reserva.notas)}</p>` : ''}
+        <article class="card-reservacion">
+            <div class="card-reservacion-img">
+                <img src="${urlImagenServicio({ urlImagen: reserva.urlImagen, categoria: reserva.categoria })}"
+                     alt="${escapeHtml(reserva.servicioNombre)}" loading="lazy">
             </div>
-            <div class="acciones-reserva">
+            <div class="card-reservacion-info">
+                <h3>${escapeHtml(reserva.servicioNombre)}</h3>
+                <div class="info-fila">
+                    <span class="label">Fecha y hora:</span>
+                    <span class="valor">${escapeHtml(formatearFecha(reserva.fechaHora))}</span>
+                </div>
+                <div class="info-fila">
+                    <span class="label">Costo:</span>
+                    <span class="valor">${formatearPrecio(reserva.costo)}</span>
+                </div>
+                <div class="info-fila">
+                    <span class="label">Estado:</span>
+                    <span class="estado-reserva estado-${estado}">${estado}</span>
+                </div>
+                ${reserva.notas ? `<p>${escapeHtml(reserva.notas)}</p>` : ''}
+                <p class="nota-cancelacion">Favor de cancelar cita con un día de anticipación por lo menos.</p>
+            </div>
+            <div class="card-reservacion-acciones">
                 ${estado === 'PENDIENTE'
-                    ? `<button class="confirmar" type="button" data-confirmar="${reserva.id}" ${modificable ? '' : 'disabled'}>Confirmar</button>`
+                    ? `<button class="btn-confirmar-reserva" type="button" data-confirmar="${reserva.id}" ${modificable ? '' : 'disabled'}>Confirmar</button>`
                     : ''}
                 ${estado !== 'CANCELADA' && estado !== 'COMPLETADA'
-                    ? `<button class="cancelar" type="button" data-cancelar="${reserva.id}" ${modificable ? '' : 'disabled'}>Cancelar</button>`
+                    ? `<button class="btn-cancelar-reserva" type="button" data-cancelar="${reserva.id}" ${modificable ? '' : 'disabled'}>Cancelar</button>`
                     : ''}
             </div>
         </article>`;

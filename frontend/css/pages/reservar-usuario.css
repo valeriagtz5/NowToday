@@ -1,0 +1,226 @@
+/* ==========================================
+   RESERVAR SERVICIO (CLIENTE)
+   ========================================== */
+.reserva-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 24px 0;
+}
+
+.reserva-container > h1 {
+    margin-bottom: 20px;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.img-servicio img {
+    display: block;
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.detalles-servicio,
+.descripcion-servicio {
+    margin-top: 25px;
+}
+
+.detalles-servicio h2,
+.descripcion-servicio h3 {
+    margin-bottom: 8px;
+}
+
+.detalles-servicio h4 {
+    margin-top: 8px;
+}
+
+.detalles-servicio small {
+    color: var(--muted);
+}
+
+.calendario-agendar {
+    margin: 35px 0;
+}
+
+.calendario-widget input[type="date"] {
+    padding: 8px 12px;
+    border: 1px solid #d8d8d8;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #222222;
+    font-size: 16px;
+}
+
+.citas-disponibles-widget {
+    flex: 1;
+    min-width: 0;
+}
+
+.citas-titulo {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.citas-fecha {
+    margin-bottom: 15px;
+}
+
+.citas-horas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-hora {
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: #299e92;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-hora:hover {
+    background: #1c7b71;
+}
+
+/* Ventana para confirmar la reserva */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border-radius: 12px;
+    background: var(--bg);
+    text-align: center;
+}
+
+.modal-cerrar {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-weight: 700;
+}
+
+.resumen-servicio {
+    margin: 15px 0 20px;
+}
+
+.btn-confirmar-reserva,
+.btn-cancelar-reserva {
+    padding: 10px 26px;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-confirmar-reserva { background: var(--save); }
+.btn-cancelar-reserva { background: var(--danger); }
+
+.btn-confirmar-reserva:hover,
+.btn-cancelar-reserva:hover { opacity: 0.85; }
+
+.reserva-container .banner {
+    margin-top: 20px;
+}
+
+/* ==========================================
+   MIS RESERVACIONES (CLIENTE)
+   ========================================== */
+.filtro-reservas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 0 24px;
+}
+
+.select-buscar,
+.input-buscar {
+    padding: 8px 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--input-text);
+}
+
+.input-buscar {
+    flex: 1;
+    min-width: 200px;
+}
+
+.contenedor-reservaciones {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto 40px;
+    padding: 0 24px;
+}
+
+.card-reservacion {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--card-bg);
+}
+
+.card-reservacion-img img {
+    display: block;
+    width: 160px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.card-reservacion-info {
+    flex: 1;
+}
+
+.info-fila .label {
+    font-weight: 700;
+    margin-right: 6px;
+}
+
+.nota-cancelacion {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.card-reservacion-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+@media (max-width: 768px) {
+    .agendar-calendario-card,
+    .card-reservacion {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .card-reservacion-img img {
+        width: 100%;
+        height: 180px;
+    }
+}

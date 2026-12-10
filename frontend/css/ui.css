@@ -1,14 +1,13 @@
 /* Componentes generados desde ui.js */
 
+[hidden] {
+    display: none !important;
+}
+
 /* Enlace activo de la navegación */
 nav a.activo {
     border-bottom: 2px solid var(--accent);
     font-weight: 700;
-}
-
-nav .nav-usuario {
-    color: var(--muted);
-    font-weight: 400;
 }
 
 /* Avisos (toast) */
@@ -132,4 +131,67 @@ button[aria-busy="true"] {
     margin-top: 4px;
     font-size: 14px;
     color: var(--secondary-text);
+}
+
+/* Filtros del catálogo */
+.catalogo-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    max-width: 640px;
+    margin: 25px auto;
+}
+
+/* Detalle y reserva de un servicio */
+.servicio-reservar {
+    margin-top: 30px;
+    text-align: center;
+}
+
+a.btn-confirmar-reserva {
+    display: inline-block;
+}
+
+.btn-hora {
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.modal-cerrar {
+    border: none;
+    background: none;
+    color: var(--text);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.reserva-notas {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 10px 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--input-text);
+    resize: vertical;
+}
+
+.reserva-error {
+    margin-bottom: 15px;
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.card-reservacion-acciones button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+/* Resumen de reservas en el perfil */
+main > .metricas-perfil {
+    max-width: 500px;
+    margin: 30px auto 0;
 }
