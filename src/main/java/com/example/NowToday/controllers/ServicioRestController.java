@@ -34,11 +34,20 @@ public class ServicioRestController {
     }
 
     @GetMapping
-    public List<ServicioResponse> listar(@RequestParam (required = false) String categoria) {
+    public List<ServicioResponse> listar(
+                                        @RequestParam (required = false) String categoria,
+                                        @RequestParam (required = false) String q) {
         CategoriaServicio filtro = parsearCategoria(categoria);
+        String textoBusqueda = (q != null && !q.isBlank()) ? q.trim().toLowerCase() : null;
+
         return servicioService.obtenerActivos().stream()
-        .filter(s -> filtro == null || s.getCategoria() == filtro)
-        .map(ServicioResponse::desde).toList();
+            .filter(s -> filtro == null || s.getCategoria() == filtro)
+            .filter(s -> textoBusqueda == null ||
+                (s.getNombre() != null && s.getNombre().toLowerCase().contains(textoBusqueda)) ||
+                (s.getDescripcion() != null && s.getDescripcion().toLowerCase().contains(textoBusqueda))
+            )
+            .map(ServicioResponse::desde)
+            .toList();
     }
 
     @GetMapping ("/{id}")
@@ -70,4 +79,4 @@ public class ServicioRestController {
         }
     }
 
-}
+}

@@ -39,29 +39,45 @@ public class DatosIniciales {
                 crearUsuario(usuarios, encoder, "Admin Demo", "admin@nowtoday.test", "Admin123", Rol.ADMINISTRADOR);
             }
 
-            Servicio masaje = buscarServicio(servicios, "Masaje relajante demo");
-            if (masaje == null) {
-                masaje = crearServicio(servicios, "Masaje relajante demo",
-                        "Servicio de demostración para probar catálogo y disponibilidad.",
-                        650.0, 60, CategoriaServicio.TERAPIA);
-            }
+            // cosas nuevas
+            Servicio masaje = obtenerOCrearServicio(servicios, "Masaje relajante demo", "Masaje de cuerpo completo con aceites esenciales para liberar tensión muscular.", 650.0, 60, CategoriaServicio.TERAPIA);
 
-            if (buscarServicio(servicios, "Hidroterapia demo") == null) {
-                crearServicio(servicios, "Hidroterapia demo", "Sesión de hidroterapia de demostración.",
-                        800.0, 60, CategoriaServicio.HIDROTERAPIA);
-            }
+            Servicio piedras = obtenerOCrearServicio(servicios, "Terapia con piedras calientes", "Aplicación de piedras volcánicas calientes en puntos energéticos.", 850.0, 75, CategoriaServicio.TERAPIA);
 
-            if (reservas.count() == 0) {
-                Reserva reserva = new Reserva();
-                reserva.setUsuario(cliente);
-                reserva.setServicio(masaje);
-                reserva.setFechaHora(LocalDate.now().plusDays(2).atTime(12, 0));
-                reserva.setFechaCreacion(LocalDateTime.now());
-                reserva.setEstado(EstadoReserva.PENDIENTE);
-                reserva.setNotas("Reserva de ejemplo");
-                reservas.save(reserva);
+            Servicio hidro = obtenerOCrearServicio(servicios, "Baño de vapor aromático", "Sesión purificante de vapor con eucalipto y menta fresca.", 800.0, 60, CategoriaServicio.HIDROTERAPIA);
+
+            obtenerOCrearServicio(servicios, "Baño de vapor aromático", "Sesión purificante de vapor con eucalipto y menta fresca", 500.0, 45, CategoriaServicio.HIDROTERAPIA);
+
+            Servicio facial = obtenerOCrearServicio(servicios, "Facial hidratante profundo", "Limpieza facial completa con mascarilla nutritiva y ácido hialurónico.", 720.0, 60, CategoriaServicio.TRATAMIENTOS);
+
+            obtenerOCrearServicio(servicios, "Exfoliación corporal orgánica", "Renovación de piel con sales marinas y extractos botánicos.", 680.0, 50, CategoriaServicio.TRATAMIENTOS);
+
+            if(reservas.count() == 0){
+                crearReserva(reservas, cliente, masaje, LocalDate.now().plusDays(2).atTime(12, 0), EstadoReserva.PENDIENTE, "Reserva pendiente de confirmación.");
+                crearReserva(reservas, cliente, hidro, LocalDate.now().plusDays(4).atTime(10, 0), EstadoReserva.CONFIRMADA, "Cliente confirmó asistencia");
+                crearReserva(reservas, cliente, facial, LocalDate.now().minusDays(3).atTime(15, 0), EstadoReserva.COMPLETADA, "Sesión realizada sin novedades");
+                crearReserva(reservas, cliente, piedras, LocalDate.now().minusDays(1).atTime(11, 0), EstadoReserva.CANCELADA, "Cancelada por cambio de horario");
             }
         };
+    }
+
+    private Servicio obtenerOCrearServicio(ServicioRepository repositorio, String nombre, String descripcion, double costo, int duracion, CategoriaServicio categoria){
+        Servicio existente = buscarServicio(repositorio, nombre);
+        if(existente != null){
+            return existente;
+        }
+        return crearServicio(repositorio, nombre, descripcion, costo, duracion, categoria);
+    }
+
+    private void crearReserva(ReservaRepository repositorio, Usuario usuario, Servicio servicio, LocalDateTime fechaHora, EstadoReserva estado, String notas){
+        Reserva reserva = new Reserva();
+        reserva.setUsuario(usuario);
+        reserva.setServicio(servicio);
+        reserva.setFechaHora(fechaHora);
+        reserva.setFechaCreacion(LocalDateTime.now());
+        reserva.setEstado(estado);
+        reserva.setNotas(notas);
+        repositorio.save(reserva);
     }
 
     private Servicio buscarServicio(ServicioRepository repositorio, String nombre) {

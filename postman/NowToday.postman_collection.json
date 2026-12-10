@@ -1,35 +1,12 @@
 {
   "info": {
+    "_postman_id": "e344c921-856d-47f5-949f-fdbff6470d04",
     "name": "NowToday",
     "description": "Solicitudes básicas para probar la API de NowToday.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59411680",
+    "_collection_link": "https://go.postman.co/collection/59411680-e344c921-856d-47f5-949f-fdbff6470d04?source=collection_link"
   },
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://localhost:8080"
-    },
-    {
-      "key": "token",
-      "value": ""
-    },
-    {
-      "key": "servicioId",
-      "value": "1"
-    },
-    {
-      "key": "fecha",
-      "value": "2026-12-01"
-    },
-    {
-      "key": "fechaHora",
-      "value": "2026-12-01T09:00:00"
-    },
-    {
-      "key": "reservaId",
-      "value": "1"
-    }
-  ],
   "item": [
     {
       "name": "Auth",
@@ -64,8 +41,19 @@
                 }
               }
             },
-            "url": "{{baseUrl}}/api/auth/login"
-          }
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Mi perfil",
@@ -77,8 +65,19 @@
                 "value": "Bearer {{token}}"
               }
             ],
-            "url": "{{baseUrl}}/api/usuarios/me"
-          }
+            "url": {
+              "raw": "{{baseUrl}}/api/usuarios/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "me"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -89,22 +88,92 @@
           "name": "Listar servicios",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/servicios"
-          }
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/servicios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "servicios"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Ver un servicio",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/servicios/{{servicioId}}"
-          }
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/servicios/{{servicioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "servicios",
+                "{{servicioId}}"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Ver disponibilidad",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/servicios/{{servicioId}}/disponibilidad?fecha={{fecha}}"
-          }
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/servicios/{{servicioId}}/disponibilidad?fecha={{fecha}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "servicios",
+                "{{servicioId}}",
+                "disponibilidad"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "{{fecha}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar servicios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/servicios?categoria=TERAPIA&q=masaje",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "servicios"
+              ],
+              "query": [
+                {
+                  "key": "categoria",
+                  "value": "TERAPIA"
+                },
+                {
+                  "key": "q",
+                  "value": "masaje"
+                }
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -134,8 +203,18 @@
                 }
               }
             },
-            "url": "{{baseUrl}}/api/reservas"
-          }
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Listar mis reservas",
@@ -147,8 +226,18 @@
                 "value": "Bearer {{token}}"
               }
             ],
-            "url": "{{baseUrl}}/api/reservas"
-          }
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Cancelar reserva",
@@ -173,10 +262,138 @@
                 }
               }
             },
-            "url": "{{baseUrl}}/api/reservas/{{reservaId}}"
-          }
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/{{reservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "{{reservaId}}"
+              ]
+            }
+          },
+          "response": []
         }
       ]
+    },
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Editar perfil",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"Cliente Actualizado\",\r\n    \"telefono\": \"6442801021\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/servicios?categoria=TERAPIA&q=masaje",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "servicios"
+              ],
+              "query": [
+                {
+                  "key": "categoria",
+                  "value": "TERAPIA"
+                },
+                {
+                  "key": "q",
+                  "value": "masaje"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cambiar contraseña",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"contraseniaActual\": \"Cliente123\",\r\n    \"contraseniaNueva\": \"NuevaClave123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/usuarios/me/password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "me",
+                "password"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "servicioId",
+      "value": "1"
+    },
+    {
+      "key": "fecha",
+      "value": "2026-12-01"
+    },
+    {
+      "key": "fechaHora",
+      "value": "2026-12-01T09:00:00"
+    },
+    {
+      "key": "reservaId",
+      "value": "1"
     }
   ]
 }

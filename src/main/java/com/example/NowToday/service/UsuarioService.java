@@ -6,8 +6,10 @@ import com.example.NowToday.repository.UsuarioRepository;
 import com.example.NowToday.exceptions.RecursoNoEncontradoException;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Optional;
 
@@ -78,6 +80,22 @@ public class UsuarioService implements IUsuarioService {
         usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
         usuario.setRol(Rol.CLIENTE);
         return usuarioRepository.save(usuario);
+    }
+
+    public Usuario actualizarPerfil(String email, String nombre, String telefono){
+        Usuario u = obtenerPorEmail(email);
+        u.setNombre(nombre.trim());
+        u.setTelefono(telefono.trim());
+        return usuarioRepository.save(u);
+    }
+
+    public void cambiarContrasenia(String email, String contraseniaActual, String contraseniaNueva){
+        Usuario u = obtenerPorEmail(email);
+        if(!passwordEncoder.matches(contraseniaActual, u.getPassword())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La contraseña actual que ingresó es incorrecta");
+        }
+        u.setPassword(passwordEncoder.encode(contraseniaNueva));
+        usuarioRepository.save(u);
     }
 
 }
