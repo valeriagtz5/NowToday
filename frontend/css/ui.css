@@ -1,0 +1,134 @@
+/* Componentes generados desde ui.js */
+
+/* Enlace activo de la navegación */
+nav a.activo {
+    border-bottom: 2px solid var(--accent);
+    font-weight: 700;
+}
+
+nav .nav-usuario {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+/* Avisos (toast) */
+.toast-contenedor {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: calc(100% - 40px);
+}
+
+.toast {
+    min-width: 260px;
+    max-width: 380px;
+    padding: 12px 16px;
+    border-left: 4px solid var(--save);
+    border-radius: 8px;
+    background-color: var(--bg);
+    color: var(--text);
+    box-shadow: 0 6px 18px var(--shadow);
+    font-size: 14px;
+    animation: toast-entrada 0.25s ease;
+}
+
+.toast-exito { border-left-color: var(--teal); }
+.toast-error { border-left-color: var(--danger); }
+.toast-aviso { border-left-color: var(--btn-border); }
+
+.toast.saliendo {
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.25s ease;
+}
+
+@keyframes toast-entrada {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Estados de carga, vacío y error */
+.estado {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--secondary-text);
+    grid-column: 1 / -1;
+}
+
+.estado-error { color: var(--danger); }
+
+.estado button {
+    margin-top: 12px;
+    padding: 6px 18px;
+    border: 1px solid var(--secondary-border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.spinner {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    margin-bottom: 10px;
+    border: 3px solid var(--border);
+    border-top-color: var(--btn-border);
+    border-radius: 50%;
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+/* Botón mientras se envía una petición */
+button[aria-busy="true"] {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* Validación de formularios */
+.auth-form input[type="tel"] {
+    width: 100%;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 14px;
+    color: var(--input-text);
+    outline: none;
+}
+
+.auth-form .form-group input[aria-invalid="true"] {
+    border-color: var(--danger);
+}
+
+.campo-error {
+    display: block;
+    min-height: 18px;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--danger);
+}
+
+.form-mensaje {
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.form-mensaje:empty { display: none; }
+.form-mensaje.error { color: var(--danger); }
+.form-mensaje.info { color: var(--save); }
+
+/* Tarjetas de inicio cargadas desde la API */
+.inicio-page .card-servicio p {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--secondary-text);
+}

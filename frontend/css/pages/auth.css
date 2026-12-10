@@ -1,0 +1,56 @@
+/* ==========================================
+   AUTENTICACIÓN (LOGIN Y REGISTRO)
+   ========================================== */
+.auth-card {
+    background-color: var(--card-bg);
+    max-width: 500px;
+    margin: 40px auto 60px auto;
+    padding: 45px 50px;
+    border-radius: 12px;
+}
+
+.auth-form .form-group {
+    margin-bottom: 25px;
+}
+
+.auth-form label {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--label);
+    margin-bottom: 10px;
+}
+
+.auth-form input[type="text"],
+.auth-form input[type="email"],
+.auth-form input[type="password"] {
+    width: 100%;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 14px;
+    color: var(--input-text);
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.auth-form input:focus {
+    border-color: var(--btn-border);
+}
+
+.auth-link { text-align: center; }
+
+.auth-link a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--heading);
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .auth-card {
+        padding: 30px 20px;
+        margin: 20px auto 40px auto;
+    }
+}

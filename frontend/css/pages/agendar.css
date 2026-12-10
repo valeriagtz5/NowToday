@@ -1,0 +1,370 @@
+/* Encabezado de la página. */
+.agendar-main {
+    max-width: 1120px;
+    padding: 0 28px 60px;
+    color: #111111;
+}
+
+.agendar-main > h1 {
+    margin: 25px 0 18px;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.agendar-divider {
+    max-width: 900px;
+    border-top: 1px solid #d6d6d6;
+}
+
+/* Servicio a la izquierda y calendario a la derecha. */
+.agendar-superior {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin: 32px 0 55px;
+}
+
+.agendar-filtros {
+    width: 340px;
+    flex-shrink: 0;
+}
+
+.agendar-filtro {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 24px;
+}
+
+.agendar-filtro label {
+    width: 90px;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 18px;
+}
+
+.agendar-filtro select {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 7px 16px;
+    border: 1px solid #d8d8d8;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #222222;
+    font-size: 16px;
+}
+
+.agendar-actualizar {
+    display: block;
+    margin-left: auto;
+    padding: 6px 12px;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #555555;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.agendar-calendario-card {
+    display: flex;
+    gap: 25px;
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #bdbdbd;
+    border-radius: 13px;
+}
+
+.agendar-calendario {
+    flex: 1;
+    min-width: 0;
+    padding: 18px 14px 14px;
+    border: 1px solid #d8d8d8;
+    border-radius: 17px;
+}
+
+.agendar-mes,
+.agendar-mes form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.agendar-mes {
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.agendar-mes form {
+    flex: 1;
+    min-width: 0;
+}
+
+.agendar-mes input {
+    min-width: 0;
+    width: 100%;
+    max-width: 190px;
+    padding: 3px 5px;
+    border: 1px solid #dddddd;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #222222;
+    font-size: 14px;
+}
+
+.agendar-mes button {
+    padding: 4px 6px;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #555555;
+    cursor: pointer;
+}
+
+.agendar-flecha {
+    padding: 0 5px;
+    font-size: 29px;
+    line-height: 1;
+}
+
+.agendar-semana,
+.agendar-dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.agendar-semana {
+    margin-bottom: 5px;
+    color: #888888;
+    font-size: 12px;
+}
+
+.agendar-dias a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.agendar-dias .otro-mes {
+    color: #b9b9b9;
+}
+
+.agendar-dias .dia-seleccionado {
+    border-color: #333333;
+    color: #403e32;
+}
+
+.agendar-dias a:hover {
+    background: #f2f2f2;
+}
+
+.agendar-horarios {
+    width: 165px;
+    padding: 22px 0 10px;
+    text-align: center;
+}
+
+.agendar-horarios h2 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: .4px;
+}
+
+.agendar-fecha {
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+.agendar-lista-horas {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-height: 235px;
+    padding: 2px 4px;
+    overflow-y: auto;
+}
+
+.agendar-hora {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: #299e92;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.agendar-hora:hover,
+.agendar-hora.hora-seleccionada {
+    background: #1c7b71;
+}
+
+.agendar-hora.hora-seleccionada {
+    outline: 2px solid #185c55;
+    outline-offset: 2px;
+}
+
+.agendar-sin-horas {
+    font-size: 14px;
+    color: #777777;
+}
+
+/* Datos del cliente y acciones. */
+.agendar-formulario {
+    max-width: 740px;
+    margin: 0 auto;
+}
+
+.agendar-campos {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    align-items: center;
+    gap: 20px 30px;
+}
+
+.agendar-campos label {
+    font-size: 18px;
+    letter-spacing: .3px;
+}
+
+.agendar-campos input {
+    width: 100%;
+    height: 46px;
+    padding: 8px 12px;
+    border: 1px solid #77756a;
+    border-radius: 0;
+    background: #ffffff;
+    color: #222222;
+    font-size: 17px;
+}
+
+.agendar-aviso {
+    margin: 15px 0 0 220px;
+    color: #777777;
+    font-size: 13px;
+}
+
+.agendar-acciones {
+    display: flex;
+    justify-content: center;
+    gap: 65px;
+    margin: 45px 0 0 150px;
+}
+
+.agendar-guardar,
+.agendar-cancelar {
+    display: inline-block;
+    padding: 4px 20px;
+    border: 1px solid #8d8b7b;
+    border-radius: 14px;
+    color: #403e32;
+    font-size: 18px;
+    line-height: 1.5;
+    letter-spacing: .5px;
+    cursor: pointer;
+}
+
+.agendar-guardar {
+    background: #e8e740;
+}
+
+.agendar-guardar:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.agendar-cancelar {
+    background: #ffffff;
+}
+
+.agendar-main a:focus-visible,
+.agendar-main button:focus-visible,
+.agendar-main input:focus-visible,
+.agendar-main select:focus-visible {
+    outline: 2px solid #9a9b18;
+    outline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+    .agendar-superior {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 28px;
+    }
+
+    .agendar-filtros {
+        width: 100%;
+        max-width: 440px;
+    }
+
+    .agendar-calendario-card {
+        width: 100%;
+        max-width: 610px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 550px) {
+    .agendar-main {
+        padding: 0 20px 40px;
+    }
+
+    .agendar-filtro label {
+        width: 75px;
+        font-size: 16px;
+    }
+
+    .agendar-calendario-card {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .agendar-horarios {
+        width: 100%;
+        padding-top: 10px;
+    }
+
+    .agendar-fecha {
+        margin-bottom: 12px;
+    }
+
+    .agendar-lista-horas {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .agendar-hora {
+        min-width: 115px;
+    }
+
+    .agendar-campos {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .agendar-campos input {
+        margin-bottom: 14px;
+    }
+
+    .agendar-aviso,
+    .agendar-acciones {
+        margin-left: 0;
+    }
+
+    .agendar-acciones {
+        gap: 30px;
+        margin-top: 30px;
+    }
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NowToday - Iniciar sesión</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/pages/login.js"></script>
+</head>
+<body>
+    <header class="header"></header>
+
+    <main>
+        <h1>Iniciar sesión</h1>
+        <section class="auth-card">
+            <form id="form-login" class="auth-form" novalidate>
+                <p class="form-mensaje" aria-live="polite"></p>
+
+                <div class="form-group">
+                    <label for="correo">Correo:</label>
+                    <input type="email" id="correo" name="correo" autocomplete="email" required>
+                    <span class="campo-error" data-error-de="correo"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required>
+                    <span class="campo-error" data-error-de="password"></span>
+                </div>
+
+                <button type="submit" class="btn-ingresar">Ingresar</button>
+
+                <div class="auth-link">
+                    <a href="registro.html" id="link-registro">No tengo cuenta / Registrarse</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer></footer>
+</body>
+</html>

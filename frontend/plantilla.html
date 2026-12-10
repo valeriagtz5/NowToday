@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+    Plantilla base para nuevas páginas del frontend.
+    1. Copia este archivo con el nombre de la página (por ejemplo, catalogo.html).
+    2. Crea su script en js/pages/ y cambia la ruta del <script>.
+    3. El encabezado y el pie se generan con initLayout() de ui.js.
+
+    Ejemplo de js/pages/mi-pagina.js:
+
+        import { api } from '../api.js';
+        import { requireAuth } from '../auth.js';
+        import { initLayout, mostrarCarga, mostrarError, toast } from '../ui.js';
+
+        if (requireAuth()) {            // Omitir en páginas públicas
+            initLayout();
+            cargarDatos();
+        }
+
+        async function cargarDatos() {
+            const contenedor = document.getElementById('contenido');
+            mostrarCarga(contenedor);
+            try {
+                const reservas = await api.get('/reservas');
+                // Dibujar los datos usando escapeHtml() para el texto
+            } catch (error) {
+                mostrarError(contenedor, error.message, cargarDatos);
+            }
+        }
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NowToday - Título de la página</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/pages/mi-pagina.js"></script>
+</head>
+<body>
+    <header class="header"></header>
+
+    <main>
+        <h1>Título de la página</h1>
+        <section id="contenido"></section>
+    </main>
+
+    <footer></footer>
+</body>
+</html>

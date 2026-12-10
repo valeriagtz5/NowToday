@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================
+   VARIABLES DE COLOR (CLARO / OSCURO)
+   ========================================== */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --text: #333333;
+    --heading: #222222;
+    --label: #111111;
+    --muted: #555555;
+    --border: #eaeaea;
+    --header-border: #cdcdcd;
+    --footer-border: #f0f0f0;
+    --card-bg: #f0f0f0;
+    --input-bg: #ffffff;
+    --input-border: #e0e0e0;
+    --input-text: #333333;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --on-accent: #222222;
+
+    --accent: #e3e835;
+
+    --banner-bg: #4a463b;
+    --banner-text: #ffffff;
+
+    --btn-bg: #e3e835;
+    --btn-border: #b8bc23;
+    --btn-hover: #d6db2f;
+    --btn-text: #333333;
+
+    --save: #5b7bbf;
+    --danger: #c01212;
+
+    --action: #26a599;
+
+    /* Colores del catálogo. */
+    --catalog-accent: #e8e740;
+    --catalog-accent-border: #cdcc56;
+    --category-bg: #403e32;
+    --soft-border: #e5e5e5;
+    --secondary-border: #cccccc;
+    --secondary-text: #777777;
+    --subtle-text: #888888;
+    --teal: #299e92;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #1e1e1e;
+    --text: #e8e8e8;
+    --heading: #ffffff;
+    --label: #ffffff;
+    --muted: #b5b5b5;
+    --border: #3a3a3a;
+    --header-border: #3a3a3a;
+    --footer-border: #333333;
+    --card-bg: #3b3b3b;
+    --input-bg: #ffffff;
+    --input-border: #ffffff;
+    --input-text: #222222;
+    --shadow: rgba(0, 0, 0, 0.6);
+
+    --banner-bg: #5b7bbf;
+    --banner-text: #ffffff;
+
+    --btn-bg: #5b7bbf;
+    --btn-border: #4a67a3;
+    --btn-hover: #6c8bd0;
+    --btn-text: #ffffff;
+}
+
+/* ==========================================
+   CONFIGURACIÓN GLOBAL Y TIPOGRAFÍA
+   ========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Karla', sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+

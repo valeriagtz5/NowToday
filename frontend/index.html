@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NowToday - Inicio</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/pages/index.js"></script>
+</head>
+<body>
+    <header class="header"></header>
+
+    <main class="inicio-page">
+        <section class="hero" aria-labelledby="hero-title">
+            <img class="hero-background" src="img/entrada-spa.jpg" alt="Sala de spa con una camilla, toallas y velas" fetchpriority="high">
+            <div class="hero-content">
+                <h1 id="hero-title">Tu pausa te espera.</h1>
+                <p id="hero-texto">En NowToday Spa, el descanso<br>que te mereces está a tu alcance.</p>
+                <a href="catalogo.html">Explorar Servicios</a>
+            </div>
+        </section>
+
+        <section class="entrada-catalogo" aria-labelledby="catalogo-title">
+            <h2 id="catalogo-title">Desconecta del estrés y regálate el descanso que mereces</h2>
+            <a class="btn-principal" href="catalogo.html">Ver Catálogo Completo</a>
+        </section>
+
+        <section class="servicios-populares" aria-labelledby="populares-title">
+            <h2 id="populares-title">Servicios destacados</h2>
+            <div class="grid-servicio" id="servicios-destacados" aria-live="polite"></div>
+        </section>
+
+        <section class="banner" aria-label="Reserva tu cita">
+            <p id="banner-texto">Agenda tu cita hoy.</p>
+        </section>
+    </main>
+
+    <footer></footer>
+</body>
+</html>
