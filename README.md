@@ -31,6 +31,17 @@ La aplicación estará disponible en `http://localhost:8080`. Al iniciar, crea l
 
 Las contraseñas se guardan cifradas con BCrypt.
 
+## Funciones del usuario
+
+- Consultar el catálogo y sus servicios.
+- Crear una reserva después de consultar los horarios disponibles.
+- Ver las reservas propias y filtrarlas por estado.
+- Confirmar o cancelar una reserva pendiente que todavía no haya pasado.
+- Consultar y actualizar los datos del perfil.
+- Cambiar la contraseña desde el perfil.
+
+Las páginas de `mis-reservas.html` y `perfil.html` usan los endpoints REST protegidos con JWT. Para probarlas desde el navegador inicia primero la aplicación y abre `frontend/index.html` desde un servidor web local.
+
 ## Probar con Postman
 
 1. Inicia la aplicación.

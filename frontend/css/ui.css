@@ -125,6 +125,7 @@ button[aria-busy="true"] {
 .form-mensaje:empty { display: none; }
 .form-mensaje.error { color: var(--danger); }
 .form-mensaje.info { color: var(--save); }
+.form-mensaje.exito { color: var(--teal); }
 
 /* Tarjetas de inicio cargadas desde la API */
 .inicio-page .card-servicio p {

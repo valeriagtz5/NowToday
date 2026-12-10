@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mis Reservas | NowToday</title>
+        <link rel="stylesheet" href="css/styles.css">
+        <script type="module" src="js/pages/mis-reservas.js"></script>
+    </head>
+    <body>
+        <header class="header"></header>
+        <main class="reservas-page">
+            <h1>Mis Reservas</h1>
+            <div class="reservas-filtros" aria-label="Filtrar reservas">
+                <button type="button" class="filtro activo" data-filtro="TODAS">Todas</button>
+                <button type="button" class="filtro" data-filtro="PENDIENTE">Pendientes</button>
+                <button type="button" class="filtro" data-filtro="CONFIRMADA">Confirmadas</button>
+                <button type="button" class="filtro" data-filtro="CANCELADA">Canceladas</button>
+            </div>
+            <section id="lista-reservas" class="lista-reservas" aria-live="polite"></section>
+        </main>
+        <footer></footer>
+    </body>
+</html>
