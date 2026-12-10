@@ -306,23 +306,14 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/servicios?categoria=TERAPIA&q=masaje",
+              "raw": "{{baseUrl}}/api/usuarios/me",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "servicios"
-              ],
-              "query": [
-                {
-                  "key": "categoria",
-                  "value": "TERAPIA"
-                },
-                {
-                  "key": "q",
-                  "value": "masaje"
-                }
+                "usuarios",
+                "me"
               ]
             }
           },

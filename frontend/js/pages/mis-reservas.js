@@ -1,15 +1,9 @@
-import api from '../api.js';
-import urlImagenServicio from '../api.js';
-import requireAuth from '../auth.js';
-import initLayout from '../ui.js';
-import mostrarCarga from '../ui.js';
-import mostrarVacio from '../ui.js';
-import mostrarError from '../ui.js';
-import escapeHtml from '../ui.js';
-import formatearPrecio from '../ui.js';
-import formatearFecha from '../ui.js';
-import conCarga from '../ui.js';
-import toast from '../ui.js';
+import { api, urlImagenServicio } from '../api.js';
+import { requireAuth } from '../auth.js';
+import {
+    initLayout, mostrarCarga, mostrarVacio, mostrarError,
+    escapeHtml, formatearPrecio, formatearFecha, conCarga, toast
+} from '../ui.js';
 
 if (requireAuth()) {
     initLayout();

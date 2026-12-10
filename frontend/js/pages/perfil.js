@@ -1,17 +1,10 @@
-import api from '../api.js';
-import actualizarUsuario from '../api.js';
-import requireAuth from '../auth.js';
-import initLayout from '../ui.js';
-import mostrarCarga from '../ui.js';
-import mostrarErroresCampos from '../ui.js';
-import limpiarErroresCampos from '../ui.js';
-import mostrarMensajeForm from '../ui.js';
-import mostrarCarga from '../ui.js';
-import conCarga from '../ui.js';
-import toast from '../ui.js';
-import validarNombre from '../validaciones.js';
-import validarTelefono from '../validaciones.js';
-import validarPassword from '../validaciones.js';
+import { api, actualizarUsuario } from '../api.js';
+import { requireAuth } from '../auth.js';
+import {
+    initLayout, mostrarCarga, mostrarErroresCampos, limpiarErroresCampos,
+    mostrarMensajeForm, conCarga, toast
+} from '../ui.js';
+import { validarNombre, validarTelefono, validarPassword } from '../validaciones.js';
 
 if (requireAuth()) {
     initLayout();
